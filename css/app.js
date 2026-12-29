@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const CART_KEY = "kirostore_cart";
   const WHATSAPP_PHONE = "51923950097";
@@ -176,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let cart = loadCart();
   let activeFilter = "todos";
 
-  const productImage = (product) => IMAGE_BASE + product.imagen;
+  const productImage = product => IMAGE_BASE + product.imagen;
 
   const saveCart = () => {
     try {
@@ -319,7 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
         activeFilter === "todos" ||
         (activeFilter === "teclados" && category === "teclados") ||
         (activeFilter === "mouses" && category === "mouses") ||
-        (activeFilter === "accesorios" && category === "accesorios") ||
         (activeFilter === "best-picks" && product.bestPick) ||
         (activeFilter === "destacados" && product.destacado);
 
