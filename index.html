@@ -36,18 +36,9 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 2px; }
     .logo span { color: var(--acc); }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input, button {
       background: var(--card);
       color: var(--txt);
@@ -63,14 +54,10 @@
       color: var(--acc);
       background: rgba(0, 229, 255, 0.1);
     }
-    main {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 24px;
-    }
+    main { max-width: 1260px; margin: 0 auto; padding: 24px; }
     #productos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 18px;
       margin-top: 18px;
     }
@@ -81,14 +68,24 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
-    .card img {
+    .card img, .img-placeholder {
       width: 100%;
       height: 165px;
-      object-fit: cover;
       border-radius: 10px;
       background: var(--panel);
+    }
+    .card img { object-fit: cover; }
+    .img-placeholder {
+      border: 1px dashed var(--line);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
     .badge {
       align-self: flex-start;
@@ -100,7 +97,11 @@
       color: #06131a;
       background: var(--acc);
     }
-    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; text-transform: capitalize; }
+    .edition { color: var(--acc); font-size: 0.82rem; font-weight: 700; margin: 0; }
+    .weight-tag { color: var(--txt); font-size: 0.82rem; font-weight: 700; margin: 0; }
+    .highlight { color: var(--acc); font-size: 0.8rem; font-weight: 700; line-height: 1.32; margin: 0; }
+    .muted { color: var(--muted); font-size: 0.84rem; margin: 0; text-transform: capitalize; }
+    .specs { color: var(--muted); font-size: 0.79rem; line-height: 1.38; margin: 0; }
     .add-btn { margin-top: auto; width: 100%; font-weight: 700; }
     .overlay {
       position: fixed;
@@ -127,17 +128,8 @@
       align-items: center;
       gap: 10px;
     }
-    #cart-items {
-      flex: 1;
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .cart-item {
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
+    #cart-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
     #checkout-whatsapp {
       display: block;
       text-align: center;
@@ -202,18 +194,21 @@
     const WA_PHONE = "51923950097";
     const STORAGE_KEY = "kirostore_cart";
     const PRODUCTS = [
-      { id: 1, name: "MCHOSE MIX87", cat: "teclados", best: true, feat: true, img: "images/prod-1.jpg" },
-      { id: 2, name: "Attack Shark X87 Ultra", cat: "teclados", best: true, feat: false, img: "images/prod-2.jpg" },
-      { id: 3, name: "Teclado Rapid Trigger 60%", cat: "teclados", best: false, feat: true, img: "images/prod-3.jpg" },
-      { id: 4, name: "Teclado Custom 75% Hall", cat: "teclados", best: false, feat: false, img: "images/prod-4.jpg" },
-      { id: 5, name: "Mouse Ultraligero 8K", cat: "mouses", best: true, feat: true, img: "images/prod-5.jpg" },
-      { id: 6, name: "Mouse Wireless Pro Sensor", cat: "mouses", best: false, feat: true, img: "images/prod-6.jpg" },
-      { id: 7, name: "Mouse Ergo Esports", cat: "mouses", best: false, feat: false, img: "images/prod-7.jpg" },
-      { id: 8, name: "Mouse Simétrico Matte", cat: "mouses", best: false, feat: false, img: "images/prod-8.jpg" },
-      { id: 9, name: "Deskmat Control XL", cat: "accesorios", best: true, feat: false, img: "images/prod-9.jpg" },
-      { id: 10, name: "Set Switches TaiShan GT", cat: "accesorios", best: false, feat: true, img: "images/prod-10.jpg" },
-      { id: 11, name: "Cable Aviator Coiled", cat: "accesorios", best: false, feat: false, img: "images/prod-11.jpg" },
-      { id: 12, name: "Skates PTFE Repuesto", cat: "accesorios", best: false, feat: false, img: "images/prod-12.jpg" }
+      { id: 1, name: "MCHOSE Ace 68 Air", edition: "Versión 8K / RT top", cat: "teclados", best: true, feat: true, weight: "~777 g", highlight: "8K polling + Hall Effect ultraligero", specs: "Rapid Trigger · Chasis compacto · Cableado", img: "images/prod-1.jpg" },
+      { id: 2, name: "AULA Mini 60 HE Max", edition: "Versión HE Max Tri-Modo 8K", cat: "teclados", best: true, feat: false, weight: "60% · 4000 mAh", highlight: "Tri-modo (USB-C / 2.4 GHz / BT) + 8K en 60%", specs: "Hall Effect · Gran autonomía de 4000 mAh", img: "images/prod-2.jpg" },
+      { id: 3, name: "Attack Shark R68 HE", edition: "Versión HE 8K Pro", cat: "teclados", best: false, feat: true, weight: "60% (66 teclas)", highlight: "66 teclas compactas con 8K y respuesta Hall Effect", specs: "Más espacio para mouse · Cableado", img: "images/prod-3.jpg" },
+      { id: 4, name: "Attack Shark R85 HE", edition: "Versión HE 8K Lineal", cat: "teclados", best: false, feat: false, weight: "75% Lineal", highlight: "Layout 75% con fila de funciones + Hall Effect lineal 8K", specs: "Equilibrio entre juego competitivo y uso diario", img: "images/prod-4.jpg" },
+      { id: 5, name: "MADLIONS MAD60 HE", edition: "Versión HE 8K RT / SOCD", cat: "teclados", best: false, feat: true, weight: "60% Compacto", highlight: "Soporte nativo SOCD / Rapid Trigger + 8K", specs: "Formato 60% directo · Cableado", img: "images/prod-5.jpg" },
+      { id: 6, name: "MCHOSE Ace 68 Air V2", edition: "Versión V2 8K RT", cat: "teclados", best: true, feat: false, weight: "~804 g", highlight: "Evolución V2 con ajuste magnético refinado + 8K", specs: "Hall Effect · Estabilidad de pulsación", img: "images/prod-6.jpg" },
+      { id: 7, name: "MADLIONS MAD60 HE V2", edition: "Versión V2 HE 8K", cat: "teclados", best: false, feat: false, weight: "60% V2", highlight: "Revisión V2 Hall Effect con 8K de baja latencia", specs: "Rapid Trigger · Chasis 60%", img: "images/prod-7.jpg" },
+      { id: 8, name: "MCHOSE A7 V2 Ultra", edition: "Versión Ultra+ / 8K", cat: "mouses", best: true, feat: true, weight: "59 g ±2 g", highlight: "Fuerte: balance centrado + dock magnético", specs: "PAW3950 TI (42K DPI) · 8K · Omron 100M · Tri-modo", img: "images/prod-8.jpg" },
+      { id: 9, name: "MCHOSE A7 Ultra (RE)", edition: "Versión RE PAW3950 / 8K", cat: "mouses", best: true, feat: false, weight: "~56 g", highlight: "Fuerte: recubrimiento SuperGlide + PAW3950", specs: "42K DPI · 8K · Omron 100M · Ergo", img: "images/prod-9.jpg" },
+      { id: 10, name: "AULA Kunlun X5", edition: "Versión PAW3955 EVO / Dual 8K", cat: "mouses", best: false, feat: true, weight: "~65 g (X5 Ultra ~69 g)", highlight: "Fuerte: clics SSHS electromagnéticos + hápticos con Rapid Trigger", specs: "10 act. / 5 hápt. · PAW3955 EVO (56K DPI) · Dual 8K · Tri-modo", img: "images/prod-10.jpg" },
+      { id: 11, name: "Attack Shark R5 Ultra", edition: "Versión Carbono PAW3950MAX / 8K", cat: "mouses", best: true, feat: false, weight: "39 g (Carbono)", highlight: "Fuerte: 39 g en fibra de carbono (cero inercia en flicks)", specs: "PAW3950MAX (42K DPI) · 8K · Tri-modo", img: "images/prod-11.jpg" },
+      { id: 12, name: "Attack Shark V2 Air", edition: "Versión Air PAW3955MAX", cat: "mouses", best: false, feat: false, weight: "52 ±3 g", highlight: "Fuerte: PAW3955MAX (60K DPI) + dual 8K en ergo ágil", specs: "Ópticos Omron · Tri-modo", img: "images/prod-12.jpg" },
+      { id: 13, name: "ATK A9", edition: "Versión Tri-Modo Top / Ultimate", cat: "mouses", best: false, feat: true, weight: "Desde ~39 g (según edición)", highlight: "Fuerte: simétrico versátil con tri-modo y hasta 8K", specs: "PAW3950/3955 según variante", img: "images/prod-13.jpg" },
+      { id: 14, name: "ATK X1", edition: "Versión Ultra PAW3950 / 8K", cat: "mouses", best: false, feat: false, weight: "49–54 g según variante", highlight: "Fuerte: PAW3950 Ultra + 8K en chasis simétrico rápido", specs: "Ópticos ATK · Tri-modo", img: "images/prod-14.jpg" },
+      { id: 15, name: "ATK VXE Dragonfly R1", edition: "Versión Top / Pro Max / PAW3950", cat: "mouses", best: false, feat: false, weight: "~48–55 g según variante", highlight: "Fuerte: formato compacto para giros instantáneos", specs: "PAW3395/3950 o Xhero según lote", img: "images/prod-15.jpg" }
     ];
 
     let activeFilter = "todos";
@@ -236,7 +231,7 @@
       if (!prod) return;
       const existing = cart.find(item => item.id === id);
       if (existing) existing.qty += 1;
-      else cart.push({ id: prod.id, name: prod.name, qty: 1 });
+      else cart.push({ id: prod.id, name: `${prod.name} (${prod.edition})`, qty: 1 });
       saveCart();
     }
 
@@ -273,16 +268,21 @@
           (activeFilter === "best-picks" && p.best) ||
           (activeFilter === "destacados" && p.feat) ||
           p.cat === activeFilter;
-        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        const haystack = `${p.name} ${p.edition} ${p.cat} ${p.weight || ""} ${p.highlight || ""} ${p.specs}`.toLowerCase();
+        const matchQuery = !query || haystack.includes(query);
         return matchFilter && matchQuery;
       });
 
       grid.innerHTML = filtered.map(p => `
         <article class="card">
-          <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+          <img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-placeholder',textContent:'SIN FOTO'}));">
           ${p.best ? '<span class="badge">BEST PICK</span>' : ""}
           <strong>${p.name}</strong>
+          <p class="edition">${p.edition}</p>
+          ${p.weight ? `<p class="weight-tag">${p.cat === "mouses" ? "Peso" : "Formato"}: ${p.weight}</p>` : ""}
+          ${p.highlight ? `<p class="highlight">${p.highlight}</p>` : ""}
           <p class="muted">${p.cat}</p>
+          <p class="specs">${p.specs}</p>
           <button class="add-btn" type="button" onclick="addToCart(${p.id})">Agregar al carrito</button>
         </article>
       `).join("");
