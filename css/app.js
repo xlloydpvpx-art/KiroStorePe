@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const CART_KEY = "kirostore_cart";
   const WHATSAPP_PHONE = "51923950097";
@@ -9,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "MADLIONS MAD60 HE",
       categoria: "Teclados",
       bestPick: true,
-      imagen: "images/mad60he.jpg",
+      imagen: "images/mad60he.png",
       specs: ["Rapid Trigger 0.02mm", "8000 Hz", "60% Magnético"]
     },
     {
@@ -17,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "AULA Mini 60 HE Max",
       categoria: "Teclados",
       bestPick: true,
-      imagen: "images/aula-mini60he.jpg",
+      imagen: "images/aula-mini60he.png",
       specs: ["Tri-Mode 2.4G/BT/USB", "Rapid Trigger 0.01mm", "8000 Hz"]
     },
     {
@@ -25,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "MCHOSE Ace 68 Air",
       categoria: "Teclados",
       bestPick: true,
-      imagen: "images/ace68air.jpg",
+      imagen: "images/ace68air.png",
       specs: ["Rapid Trigger 0.001mm", "8000 Hz", "65% Hall Effect"]
     },
     {
@@ -33,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Attack Shark R68 HE",
       categoria: "Teclados",
       bestPick: false,
-      imagen: "images/r68he.jpg",
+      imagen: "images/r68he.png",
       specs: ["Rapid Trigger 0.01mm", "8000 Hz", "65% Magnético"]
     },
     {
@@ -41,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Attack Shark R85 HE",
       categoria: "Teclados",
       bestPick: false,
-      imagen: "images/r85he.jpg",
+      imagen: "images/r85he.png",
       specs: ["Formato 75%", "Rapid Trigger 0.01mm", "8000 Hz"]
     },
     {
@@ -49,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Attack Shark R5 Ultra",
       categoria: "Mouses",
       bestPick: true,
-      imagen: "images/r5-ultra.jpg",
+      imagen: "images/r5-ultra.png",
       specs: ["Fibra de Carbono", "39g", "PAW3950 + 8K Hz"]
     },
     {
@@ -57,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "MCHOSE A7 V2 Ultra",
       categoria: "Mouses",
       bestPick: true,
-      imagen: "images/mchose-a7.jpg",
+      imagen: "images/mchose-a7.png",
       specs: ["8000 Hz Wireless", "PAW3950", "59g Ultraligero"]
     },
     {
@@ -65,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "AULA Kunlun X5",
       categoria: "Mouses",
       bestPick: true,
-      imagen: "images/kunlun-x5.jpg",
+      imagen: "images/kunlun-x5.png",
       specs: ["8000 Hz", "PAW3950", "Ergonómico Pro"]
     },
     {
@@ -73,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Attack Shark V2 Air",
       categoria: "Mouses",
       bestPick: false,
-      imagen: "images/v2-air.jpg",
+      imagen: "images/v2-air.png",
       specs: ["Ultraligero 49g", "PAW3395", "Tri-Mode"]
     },
     {
@@ -81,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Audífonos IEM KZ Castor Pro",
       categoria: "Accesorios",
       bestPick: true,
-      imagen: "images/kz-castor-pro.jpg",
+      imagen: "images/kz-castor-pro.png",
       specs: ["Doble Driver Dinámico", "Audio Competitivo FPS", "Cable Desmontable"]
     },
     {
@@ -89,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Audífonos IEM GK Kunten Pro",
       categoria: "Accesorios",
       bestPick: false,
-      imagen: "images/gk-kunten.jpg",
+      imagen: "images/gk-kunten.png",
       specs: ["Posicionamiento 3D", "Aislamiento Pasivo", "Conector 3.5mm"]
     },
     {
@@ -97,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nombre: "Cable Coiled Aviator Custom USB-C",
       categoria: "Accesorios",
       bestPick: false,
-      imagen: "images/coiled-cable.jpg",
+      imagen: "images/coiled-cable.png",
       specs: ["Conector Metálico", "Malla Trenzada Neón", "Alta Velocidad"]
     }
   ];
