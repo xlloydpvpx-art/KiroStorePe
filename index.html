@@ -60,23 +60,23 @@
 ];
 function svgData(cat) {
 const t = cat === "mouses" ? "MOUSE" : "TECLADO";
-return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(<svg xmlns="http://w3.org" width="400" height="220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="100%" stop-color="#000000" stop-opacity="0.4"/></linearGradient></defs><rect width="400" height="220" fill="#09090b"/><rect width="400" height="220" fill="url(#g)"/><line x1="48" y1="186" x2="352" y2="186" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#f5f5f7" fill-opacity="0.82" font-family="sans-serif" font-size="21" font-weight="700" letter-spacing="6">${t}</text></svg>);
+return "data:image/svg+xml;charset=utf-8," + encodeURIComponent('' + t + '');
 }
 let activeFilter = "todos", query = "", cart = [];
 try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch () {}
 const grid = document.getElementById("productos-grid"), cartDrawer = document.getElementById("cart-drawer"), cartItems = document.getElementById("cart-items"), cartCount = document.getElementById("cart-count"), checkoutLink = document.getElementById("checkout-whatsapp");
 function saveCart() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch () {} renderCart(); }
-function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p) return; const ex = cart.find(x => x.id === id); if (ex) ex.qty += 1; else cart.push({ id: p.id, name: ${p.name} (${p.edition}), qty: 1 }); saveCart(); }
+function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p) return; const ex = cart.find(x => x.id === id); if (ex) ex.qty += 1; else cart.push({ id: p.id, name: p.name + " (" + p.edition + ")", qty: 1 }); saveCart(); }
 function removeFromCart(id) { cart = cart.filter(x => x.id !== id); saveCart(); }
 function renderCart() {
 cartCount.textContent = cart.reduce((a,b) => a + b.qty, 0);
-if (!cart.length) { cartItems.innerHTML = 'Carrito vacio.'; checkoutLink.href = https://wa.me{WA_PHONE}?text=${encodeURIComponent("Hola KIROSTORE, quiero consultar disponibilidad.")}; return; }
-cartItems.innerHTML = cart.map(i => <div class="cart-item"><div><strong>${i.name}</strong><div class="muted">Cant: ${i.qty}</div></div><button type="button" onclick="removeFromCart(${i.id})">Quitar</button></div>).join("");
-const lines = cart.map(i => - ${i.name} (x${i.qty})).join("\n"); checkoutLink.href = https://wa.me{WA_PHONE}?text=${encodeURIComponent("Hola KIROSTORE:\n" + lines)};
+if (!cart.length) { cartItems.innerHTML = 'Carrito vacio.'; checkoutLink.href = "wa.me" + WA_PHONE + "?text=" + encodeURIComponent("Hola KIROSTORE, quiero consultar disponibilidad."); return; }
+cartItems.innerHTML = cart.map(i => '' + i.name + 'Cant: ' + i.qty + 'Quitar').join("");
+const lines = cart.map(i => "- " + i.name + " (x" + i.qty + ")").join("\n"); checkoutLink.href = "wa.me" + WA_PHONE + "?text=" + encodeURIComponent("Hola KIROSTORE:\n" + lines);
 }
 function renderProducts() {
-const list = PRODUCTS.filter(p => { const okCat = activeFilter === "todos" || (activeFilter === "best-picks" && p.best) || (activeFilter === "destacados" && p.feat) || p.cat === activeFilter; const okQ = !query || ${p.name} ${p.edition} ${p.cat} ${p.weight} ${p.highlight} ${p.specs}.toLowerCase().includes(query); return okCat && okQ; });
-grid.innerHTML = list.map((p,idx) => <article class="card mirror-glass" style="animation-delay:${Math.min(idx*35,350)}ms"><img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${svgData(p.cat)}'">${p.best ? '<span class="badge">BEST PICK</span>' : ""}<strong>${p.name}</strong><p class="edition">${p.edition}</p><p class="weight-tag">${p.cat === "mouses" ? "Peso" : "Formato"}: ${p.weight}</p><p class="highlight">${p.highlight}</p><p class="muted">${p.cat}</p><p class="specs">${p.specs}</p><button class="add-btn" type="button" onclick="addToCart(${p.id})">Agregar al carrito</button></article>).join("");
+const list = PRODUCTS.filter(p => { const okCat = activeFilter === "todos" || (activeFilter === "best-picks" && p.best) || (activeFilter === "destacados" && p.feat) || p.cat === activeFilter; const okQ = !query || (p.name + " " + p.edition + " " + p.cat + " " + p.weight + " " + p.highlight + " " + p.specs).toLowerCase().includes(query); return okCat && okQ; });
+grid.innerHTML = list.map((p,idx) => '' + (p.best ? 'BEST PICK' : "") + '' + p.name + '' + p.edition + '' + (p.cat === "mouses" ? "Peso" : "Formato") + ': ' + p.weight + '' + p.highlight + '' + p.cat + '' + p.specs + 'Agregar al carrito').join("");
 }
 document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); activeFilter = b.dataset.filter; renderProducts(); }));
 document.getElementById("search-input").addEventListener("input",e => { query = e.target.value.trim().toLowerCase(); renderProducts(); });
