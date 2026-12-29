@@ -7,21 +7,92 @@
   <link rel="icon" href="data:,">
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #121926;
-      --card: #161f30;
-      --txt: #eef3fa;
-      --muted: #98a6bd;
-      --acc: #00e5ff;
-      --line: #27354d;
+      --bg: #050506;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(255, 255, 255, 0.09);
+      --drawer-bg: rgba(10, 10, 12, 0.86);
+      --txt: #f5f5f7;
+      --muted: rgba(245, 245, 247, 0.62);
+      --line: rgba(255, 255, 255, 0.16);
+      --line-strong: rgba(255, 255, 255, 0.36);
+      --accent: #ffffff;
+      --ink: #060608;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      font-family: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--txt);
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Fondo monocromático con movimiento sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -25%;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.11), transparent 38%),
+        radial-gradient(circle at 82% 15%, rgba(255, 255, 255, 0.07), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.09), transparent 45%);
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 82%);
+      pointer-events: none;
+    }
+    @keyframes ambientDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      100% { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+    }
+
+    /* Glass + efecto espejo reutilizable */
+    .mirror-glass {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid var(--line);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .mirror-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: -135%;
+      width: 75%;
+      background: linear-gradient(
+        112deg,
+        transparent 15%,
+        rgba(255, 255, 255, 0.04) 38%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.04) 62%,
+        transparent 85%
+      );
+      transform: skewX(-18deg);
+      transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .mirror-glass:hover::before {
+      left: 155%;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -31,110 +102,236 @@
       gap: 12px;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 24px;
-      background: rgba(11, 15, 23, 0.94);
-      backdrop-filter: blur(8px);
+      padding: 15px 24px;
+      background: rgba(8, 8, 10, 0.68);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
       border-bottom: 1px solid var(--line);
     }
-    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 2px; }
-    .logo span { color: var(--acc); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+    .logo span {
+      display: inline-block;
+      padding: 2px 8px;
+      margin-left: 4px;
+      background: var(--accent);
+      color: var(--ink);
+      border-radius: 6px;
+      letter-spacing: 0.12em;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
     input, button {
-      background: var(--card);
+      background: var(--surface);
       color: var(--txt);
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 9px 14px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
-    input { cursor: text; min-width: 200px; }
+    input {
+      cursor: text;
+      min-width: 210px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    input::placeholder { color: var(--muted); }
+    input:focus {
+      outline: none;
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      border-color: var(--line-strong);
+      background: var(--surface-strong);
+    }
     button.active {
-      border-color: var(--acc);
-      color: var(--acc);
-      background: rgba(0, 229, 255, 0.1);
+      background: var(--accent);
+      color: var(--ink);
+      border-color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
     }
-    main { max-width: 1260px; margin: 0 auto; padding: 24px; }
+
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
     #productos-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 18px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .card {
       flex: 0 1 285px;
       max-width: 300px;
       width: 100%;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
+      animation: cardEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-strong);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 24px 48px rgba(0, 0, 0, 0.65);
     }
     .card img {
       width: 100%;
-      height: 165px;
-      border-radius: 10px;
-      background: var(--panel);
+      height: 162px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       object-fit: cover;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover img {
+      transform: scale(1.025);
     }
     .badge {
       align-self: flex-start;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 3px 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
       border-radius: 999px;
-      color: #06131a;
-      background: var(--acc);
+      color: var(--ink);
+      background: var(--accent);
     }
-    .edition { color: var(--acc); font-size: 0.82rem; font-weight: 700; margin: 0; }
-    .weight-tag { color: var(--txt); font-size: 0.82rem; font-weight: 700; margin: 0; }
-    .highlight { color: var(--acc); font-size: 0.8rem; font-weight: 700; line-height: 1.32; margin: 0; }
-    .muted { color: var(--muted); font-size: 0.84rem; margin: 0; text-transform: capitalize; }
-    .specs { color: var(--muted); font-size: 0.79rem; line-height: 1.38; margin: 0; }
-    .add-btn { margin-top: auto; width: 100%; font-weight: 700; }
+    .edition {
+      color: var(--txt);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0;
+      opacity: 0.88;
+    }
+    .weight-tag {
+      color: var(--txt);
+      font-size: 0.81rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .highlight {
+      color: var(--txt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.36;
+      margin: 0;
+      padding-left: 9px;
+      border-left: 2px solid rgba(255, 255, 255, 0.55);
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0;
+      text-transform: capitalize;
+    }
+    .specs {
+      color: var(--muted);
+      font-size: 0.79rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border-color: transparent;
+    }
+    .add-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.18);
+    }
+
     .custom-banner {
-      margin: 34px 0;
-      padding: 36px 24px;
+      margin: 38px 0 12px;
+      padding: 42px 26px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(0, 229, 255, 0.12), rgba(18, 25, 38, 0.96));
-      border: 1px solid var(--acc);
-      border-radius: 18px;
+      border-radius: 22px;
     }
     .custom-banner h2 {
       margin: 0 0 10px;
-      font-size: clamp(1.5rem, 3.6vw, 2.5rem);
-      line-height: 1.15;
+      font-size: clamp(1.55rem, 3.8vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 800;
     }
-    .custom-banner p { margin: 0 auto 20px; max-width: 680px; color: var(--muted); }
+    .custom-banner p {
+      margin: 0 auto 22px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
     .wa-cta {
       display: inline-block;
       text-decoration: none;
-      background: var(--acc);
-      color: #051118;
+      background: var(--accent);
+      color: var(--ink);
       font-weight: 800;
+      font-size: 1.02rem;
       padding: 14px 28px;
       border-radius: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .wa-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.22);
+    }
+
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 50;
       display: none;
       justify-content: flex-end;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
     }
     .overlay.open { display: flex; }
     .drawer {
       width: min(390px, 100%);
       height: 100%;
-      background: var(--panel);
-      border-left: 1px solid var(--line);
-      padding: 20px;
+      background: var(--drawer-bg);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border-left: 1px solid var(--line-strong);
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -152,14 +349,14 @@
       text-align: center;
       text-decoration: none;
       font-weight: 800;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--acc);
-      color: #051118;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--ink);
     }
     footer {
       max-width: 1260px;
-      margin: 24px auto;
+      margin: 26px auto;
       padding: 0 24px;
       color: var(--muted);
       font-size: 0.86rem;
@@ -170,6 +367,9 @@
     }
     @media (max-width: 600px) {
       .card { flex: 1 1 100%; max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, .card, .mirror-glass::before { animation: none; transition: none; }
     }
   </style>
 </head>
@@ -194,7 +394,7 @@
 
     <div id="productos-grid"></div>
 
-    <section class="custom-banner">
+    <section class="custom-banner mirror-glass">
       <h2>Tu periferico no esta en esta lista?</h2>
       <p>Consulta su disponibilidad por WhatsApp al <strong>+51 923 950 097</strong>.</p>
       <a class="wa-cta" href="https://wa.me/51923950097?text=Hola%20KIROSTORE%2C%20mi%20periferico%20no%20esta%20en%20la%20lista%2C%20quiero%20consultar%20disponibilidad." target="_blank" rel="noopener">Consultar WhatsApp 923 950 097</a>
@@ -241,7 +441,7 @@
     function svgData(cat) {
       const t = cat === "mouses" ? "MOUSE" : "TECLADO";
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><rect width="400" height="220" fill="#121926"/><text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#98a6bd" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="4">${t}</text></svg>`
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="100%" stop-color="#000000" stop-opacity="0.4"/></linearGradient></defs><rect width="400" height="220" fill="#09090b"/><rect width="400" height="220" fill="url(#g)"/><line x1="48" y1="186" x2="352" y2="186" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#f5f5f7" fill-opacity="0.82" font-family="sans-serif" font-size="21" font-weight="700" letter-spacing="6">${t}</text></svg>`
       );
     }
 
@@ -289,8 +489,8 @@
         const okQ = !query || `${p.name} ${p.edition} ${p.cat} ${p.weight} ${p.highlight} ${p.specs}`.toLowerCase().includes(query);
         return okCat && okQ;
       });
-      grid.innerHTML = list.map(p => `
-        <article class="card">
+      grid.innerHTML = list.map((p, idx) => `
+        <article class="card mirror-glass" style="animation-delay:${Math.min(idx * 35, 350)}ms">
           <img src="${svgData(p.cat)}" alt="${p.name}">
           ${p.best ? '<span class="badge">BEST PICK</span>' : ""}
           <strong>${p.name}</strong>
