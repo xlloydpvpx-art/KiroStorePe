@@ -46,41 +46,44 @@
       { id: 2, name: "AULA Mini 60 HE Max", edition: "HE Max Tri-Modo 8K", cat: "teclados", best: true, feat: false, weight: "60% · 4000 mAh", highlight: "Tri-modo + 8K en 60%", specs: "Hall Effect · 4000 mAh", image: "assets/productos/aula-mini-60-he-max.png" },
       { id: 3, name: "Attack Shark R68 HE", edition: "HE 8K Pro", cat: "teclados", best: false, feat: true, weight: "60% (66 teclas)", highlight: "66 teclas con 8K Hall Effect", specs: "Mas espacio para mouse", image: "assets/productos/attack-shark-r68-he.png" },
       { id: 4, name: "Attack Shark R85 HE", edition: "HE 8K Lineal", cat: "teclados", best: false, feat: false, weight: "75% Lineal", highlight: "75% con fila F + Hall Effect 8K", specs: "Competitivo y diario", image: "assets/productos/attack-shark-r85-he.png" },
-{ id: 5, name: "MADLIONS MAD60 HE", edition: "HE 8K RT / SOCD", cat: "teclados", best: false, feat: true, weight: "60%", highlight: "SOCD / Rapid Trigger + 8K", specs: "Formato 60%", image: "assets/productos/madlions-mad60-he.png" },
-{ id: 6, name: "MCHOSE Ace 68 Air V2", edition: "V2 8K RT", cat: "teclados", best: true, feat: false, weight: "~804 g", highlight: "Ajuste magnetico refinado + 8K", specs: "Hall Effect V2", image: "assets/productos/mchose-ace-68-air-v2.png" },
-{ id: 7, name: "MADLIONS MAD60 HE V2", edition: "V2 HE 8K", cat: "teclados", best: false, feat: false, weight: "60% V2", highlight: "Hall Effect 8K baja latencia", specs: "Rapid Trigger", image: "assets/productos/madlions-mad60-he-v2.png" },
-{ id: 8, name: "MCHOSE A7 V2 Ultra", edition: "Ultra+ / 8K", cat: "mouses", best: true, feat: true, weight: "59 g", highlight: "Fuerte: balance centrado + dock magnetico", specs: "PAW3950 TI · 8K · Omron 100M", image: "assets/productos/mchose-a7-v2-ultra.png" },
-{ id: 9, name: "MCHOSE A7 Ultra (RE)", edition: "RE PAW3950 / 8K", cat: "mouses", best: true, feat: false, weight: "~56 g", highlight: "Fuerte: recubrimiento SuperGlide", specs: "PAW3950 · 8K · Omron 100M", image: "assets/productos/mchose-a7-ultra-re.png" },
-{ id: 10, name: "AULA Kunlun X5", edition: "PAW3955 EVO / Dual 8K", cat: "mouses", best: false, feat: true, weight: "~65 g", highlight: "Fuerte: clics SSHS electromagneticos + hapticos RT", specs: "10 act. / 5 hapt. · PAW3955 EVO · Dual 8K", image: "assets/productos/aula-kunlun-x5.png" },
-{ id: 11, name: "Attack Shark R5 Ultra", edition: "Carbono PAW3950MAX / 8K", cat: "mouses", best: true, feat: false, weight: "39 g", highlight: "Fuerte: 39 g carbono sin inercia", specs: "PAW3950MAX · 8K", image: "assets/productos/attack-shark-r5-ultra.png" },
-{ id: 12, name: "Attack Shark V2 Air", edition: "Air PAW3955MAX", cat: "mouses", best: false, feat: false, weight: "52 g", highlight: "Fuerte: PAW3955MAX + dual 8K", specs: "Opticos Omron · Tri-modo", image: "assets/productos/attack-shark-v2-air.png" },
-{ id: 13, name: "ATK A9", edition: "Tri-Modo Top", cat: "mouses", best: false, feat: true, weight: "Desde ~39 g", highlight: "Fuerte: simetrico versatil hasta 8K", specs: "PAW3950/3955", image: "assets/productos/atk-a9.png" },
-{ id: 14, name: "ATK X1", edition: "Ultra PAW3950 / 8K", cat: "mouses", best: false, feat: false, weight: "49-54 g", highlight: "Fuerte: PAW3950 Ultra + 8K", specs: "Opticos ATK · Tri-modo", image: "assets/productos/atk-x1.png" },
-{ id: 15, name: "ATK VXE Dragonfly R1", edition: "Top / Pro Max", cat: "mouses", best: false, feat: false, weight: "~48-55 g", highlight: "Fuerte: compacto para giros rapidos", specs: "Segun lote", image: "assets/productos/atk-vxe-dragonfly-r1.png" }
-];
-function svgData(cat) {
-const t = cat === "mouses" ? "MOUSE" : "TECLADO";
-return "data:image/svg+xml;charset=utf-8," + encodeURIComponent('' + t + '');
-}
-let activeFilter = "todos", query = "", cart = [];
-try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch () {}
-const grid = document.getElementById("productos-grid"), cartDrawer = document.getElementById("cart-drawer"), cartItems = document.getElementById("cart-items"), cartCount = document.getElementById("cart-count"), checkoutLink = document.getElementById("checkout-whatsapp");
-function saveCart() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch () {} renderCart(); }
-function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p) return; const ex = cart.find(x => x.id === id); if (ex) ex.qty += 1; else cart.push({ id: p.id, name: p.name + " (" + p.edition + ")", qty: 1 }); saveCart(); }
-function removeFromCart(id) { cart = cart.filter(x => x.id !== id); saveCart(); }
-function renderCart() {
-cartCount.textContent = cart.reduce((a,b) => a + b.qty, 0);
-if (!cart.length) { cartItems.innerHTML = 'Carrito vacio.'; checkoutLink.href = "wa.me" + WA_PHONE + "?text=" + encodeURIComponent("Hola KIROSTORE, quiero consultar disponibilidad."); return; }
-cartItems.innerHTML = cart.map(i => '' + i.name + 'Cant: ' + i.qty + 'Quitar').join("");
-const lines = cart.map(i => "- " + i.name + " (x" + i.qty + ")").join("\n"); checkoutLink.href = "wa.me" + WA_PHONE + "?text=" + encodeURIComponent("Hola KIROSTORE:\n" + lines);
-}
-function renderProducts() {
-const list = PRODUCTS.filter(p => { const okCat = activeFilter === "todos" || (activeFilter === "best-picks" && p.best) || (activeFilter === "destacados" && p.feat) || p.cat === activeFilter; const okQ = !query || (p.name + " " + p.edition + " " + p.cat + " " + p.weight + " " + p.highlight + " " + p.specs).toLowerCase().includes(query); return okCat && okQ; });
-grid.innerHTML = list.map((p,idx) => '' + (p.best ? 'BEST PICK' : "") + '' + p.name + '' + p.edition + '' + (p.cat === "mouses" ? "Peso" : "Formato") + ': ' + p.weight + '' + p.highlight + '' + p.cat + '' + p.specs + 'Agregar al carrito').join("");
-}
-document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); activeFilter = b.dataset.filter; renderProducts(); }));
-document.getElementById("search-input").addEventListener("input",e => { query = e.target.value.trim().toLowerCase(); renderProducts(); });
-document.getElementById("cart-open").addEventListener("click",() => cartDrawer.classList.add("open"));
-document.querySelectorAll("[data-cart-close]").forEach(b => b.addEventListener("click",() => cartDrawer.classList.remove("open")));
-cartDrawer.addEventListener("click",e => { if (e.target === cartDrawer) cartDrawer.classList.remove("open"); });
-window.addToCart = addToCart; window.removeFromCart = removeFromCart; renderProducts(); renderCart();
+      { id: 5, name: "MADLIONS MAD60 HE", edition: "HE 8K RT / SOCD", cat: "teclados", best: false, feat: true, weight: "60%", highlight: "SOCD / Rapid Trigger + 8K", specs: "Formato 60%", image: "assets/productos/madlions-mad60-he.png" },
+      { id: 6, name: "MCHOSE Ace 68 Air V2", edition: "V2 8K RT", cat: "teclados", best: true, feat: false, weight: "~804 g", highlight: "Ajuste magnetico refinado + 8K", specs: "Hall Effect V2", image: "assets/productos/mchose-ace-68-air-v2.png" },
+      { id: 7, name: "MADLIONS MAD60 HE V2", edition: "V2 HE 8K", cat: "teclados", best: false, feat: false, weight: "60% V2", highlight: "Hall Effect 8K baja latencia", specs: "Rapid Trigger", image: "assets/productos/madlions-mad60-he-v2.png" },
+      { id: 8, name: "MCHOSE A7 V2 Ultra", edition: "Ultra+ / 8K", cat: "mouses", best: true, feat: true, weight: "59 g", highlight: "Fuerte: balance centrado + dock magnetico", specs: "PAW3950 TI · 8K · Omron 100M", image: "assets/productos/mchose-a7-v2-ultra.png" },
+      { id: 9, name: "MCHOSE A7 Ultra (RE)", edition: "RE PAW3950 / 8K", cat: "mouses", best: true, feat: false, weight: "~56 g", highlight: "Fuerte: recubrimiento SuperGlide", specs: "PAW3950 · 8K · Omron 100M", image: "assets/productos/mchose-a7-ultra-re.png" },
+      { id: 10, name: "AULA Kunlun X5", edition: "PAW3955 EVO / Dual 8K", cat: "mouses", best: false, feat: true, weight: "~65 g", highlight: "Fuerte: clics SSHS electromagneticos + hapticos RT", specs: "10 act. / 5 hapt. · PAW3955 EVO · Dual 8K", image: "assets/productos/aula-kunlun-x5.png" },
+      { id: 11, name: "Attack Shark R5 Ultra", edition: "Carbono PAW3950MAX / 8K", cat: "mouses", best: true, feat: false, weight: "39 g", highlight: "Fuerte: 39 g carbono sin inercia", specs: "PAW3950MAX · 8K", image: "assets/productos/attack-shark-r5-ultra.png" },
+      { id: 12, name: "Attack Shark V2 Air", edition: "Air PAW3955MAX", cat: "mouses", best: false, feat: false, weight: "52 g", highlight: "Fuerte: PAW3955MAX + dual 8K", specs: "Opticos Omron · Tri-modo", image: "assets/productos/attack-shark-v2-air.png" },
+      { id: 13, name: "ATK A9", edition: "Tri-Modo Top", cat: "mouses", best: false, feat: true, weight: "Desde ~39 g", highlight: "Fuerte: simetrico versatil hasta 8K", specs: "PAW3950/3955", image: "assets/productos/atk-a9.png" },
+      { id: 14, name: "ATK X1", edition: "Ultra PAW3950 / 8K", cat: "mouses", best: false, feat: false, weight: "49-54 g", highlight: "Fuerte: PAW3950 Ultra + 8K", specs: "Opticos ATK · Tri-modo", image: "assets/productos/atk-x1.png" },
+      { id: 15, name: "ATK VXE Dragonfly R1", edition: "Top / Pro Max", cat: "mouses", best: false, feat: false, weight: "~48-55 g", highlight: "Fuerte: compacto para giros rapidos", specs: "Segun lote", image: "assets/productos/atk-vxe-dragonfly-r1.png" }
+    ];
+    function svgData(cat) {
+      const t = cat === "mouses" ? "MOUSE" : "TECLADO";
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://w3.org" width="400" height="220"><rect width="400" height="220" fill="#09090b"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#f5f5f7" font-family="sans-serif" font-size="21" font-weight="700" letter-spacing="6">' + t + '</text></svg>');
+    }
+    let activeFilter = "todos", query = "", cart = [];
+    try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
+    const grid = document.getElementById("productos-grid"), cartDrawer = document.getElementById("cart-drawer"), cartItems = document.getElementById("cart-items"), cartCount = document.getElementById("cart-count"), checkoutLink = document.getElementById("checkout-whatsapp");
+    function saveCart() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} renderCart(); }
+    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p) return; const ex = cart.find(x => x.id === id); if (ex) ex.qty += 1; else cart.push({ id: p.id, name: p.name + " (" + p.edition + ")", qty: 1 }); saveCart(); }
+    function removeFromCart(id) { cart = cart.filter(x => x.id !== id); saveCart(); }
+    function renderCart() {
+      cartCount.textContent = cart.reduce((a,b) => a + b.qty, 0);
+      if (!cart.length) { cartItems.innerHTML = '<p class="muted">Carrito vacio.</p>'; checkoutLink.href = "https://wa.me" + WA_PHONE + "?text=" + encodeURIComponent("Hola KIROSTORE, quiero consultar disponibilidad."); return; }
+      cartItems.innerHTML = cart.map(i => '<div class="cart-item"><div><strong>' + i.name + '</strong><div class="muted">Cant: ' + i.qty + '</div></div><button type="button" onclick="removeFromCart(' + i.id + ')">Quitar</button></div>').join("");
+      const lines = cart.map(i => "- " + i.name + " (x" + i.qty + ")").join("\n"); checkoutLink.href = "https://wa.me" + WA_PHONE + "?text=" + encodeURIComponent("Hola KIROSTORE:\n" + lines);
+    }
+    function renderProducts() {
+      const list = PRODUCTS.filter(p => { const okCat = activeFilter === "todos" || (activeFilter === "best-picks" && p.best) || (activeFilter === "destacados" && p.feat) || p.cat === activeFilter; const okQ = !query || (p.name + " " + p.edition + " " + p.cat + " " + p.weight + " " + p.highlight + " " + p.specs).toLowerCase().includes(query); return okCat && okQ; });
+      grid.innerHTML = list.map((p,idx) => '<article class="card mirror-glass" style="animation-delay:' + Math.min(idx*35,350) + 'ms"><img src="' + p.image + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + svgData(p.cat) + '\'">' + (p.best ? '<span class="badge">BEST PICK</span>' : "") + '<strong>' + p.name + '</strong><p class="edition">' + p.edition + '</p><p class="weight-tag">' + (p.cat === "mouses" ? "Peso" : "Formato") + ': ' + p.weight + '</p><p class="highlight">' + p.highlight + '</p><p class="muted">' + p.cat + '</p><p class="specs">' + p.specs + '</p><button class="add-btn" type="button" onclick="addToCart(' + p.id + ')">Agregar al carrito</button></article>').join("");
+    }
+    document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); activeFilter = b.dataset.filter; renderProducts(); }));
+    document.getElementById("search-input").addEventListener("input",e => { query = e.target.value.trim().toLowerCase(); renderProducts(); });
+    document.getElementById("cart-open").addEventListener("click",() => cartDrawer.classList.add("open"));
+    document.querySelectorAll("[data-cart-close]").forEach(b => b.addEventListener("click",() => cartDrawer.classList.remove("open")));
+    cartDrawer.addEventListener("click",e => { if (e.target === cartDrawer) cartDrawer.classList.remove("open"); });
+    window.addToCart = addToCart; window.removeFromCart = removeFromCart; renderProducts(); renderCart();
+  </script>
+</body>
+</html>
