@@ -1,230 +1,169 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  "use strict";
-
   const CART_KEY = "kirostore_cart";
   const WHATSAPP_PHONE = "51923950097";
-  const IMAGE_BASE = "assets/productos/";
+  const IMAGE_BASE = "./assets/productos/";
 
-  // CATÁLOGO KIROSTORE
-  const PRODUCTS = [
+  const productos = [
     {
       id: "mad60he",
-      name: "MADLIONS MAD60 HE",
-      category: "teclados",
-      edition: "HE 8K RT / SOCD",
+      nombre: "MADLIONS MAD60 HE",
+      categoria: "Teclados",
       bestPick: true,
-      featured: true,
-      weight: "60%",
-      highlight: "SOCD + Rapid Trigger + 8K",
-      specs: ["Rapid Trigger 0.02 mm", "8000 Hz", "Hall Effect"],
-      image: "madlions-mad60-he.png"
+      destacado: true,
+      imagen: "madlions-mad60-he.png",
+      specs: ["Rapid Trigger 0.02mm", "8000 Hz", "60% Hall Effect"]
     },
     {
       id: "aula-mini60he",
-      name: "AULA Mini 60 HE Max",
-      category: "teclados",
-      edition: "HE Max Tri-Mode",
+      nombre: "AULA Mini 60 HE Max",
+      categoria: "Teclados",
       bestPick: true,
-      featured: true,
-      weight: "60%",
-      highlight: "Teclado magnético compacto de alto rendimiento",
-      specs: ["Tri-Mode 2.4G / BT / USB", "Rapid Trigger", "8000 Hz"],
-      image: "aula-mini-60-he-max.png"
+      destacado: true,
+      imagen: "aula-mini-60-he-max.png",
+      specs: ["Tri-Mode 2.4G / BT / USB", "Rapid Trigger", "8000 Hz"]
     },
     {
       id: "ace68air",
-      name: "MCHOSE Ace 68 Air",
-      category: "teclados",
-      edition: "8K Hall Effect",
+      nombre: "MCHOSE Ace 68 Air",
+      categoria: "Teclados",
       bestPick: true,
-      featured: true,
-      weight: "65%",
-      highlight: "Diseño compacto con tecnología magnética",
-      specs: ["Rapid Trigger", "8000 Hz", "Hall Effect"],
-      image: "mchose-ace-68-air.png"
-    },
-    {
-      id: "r68he",
-      name: "Attack Shark R68 HE",
-      category: "teclados",
-      edition: "HE 8K Pro",
-      bestPick: false,
-      featured: true,
-      weight: "65%",
-      highlight: "Formato compacto para gaming competitivo",
-      specs: ["Rapid Trigger", "8000 Hz", "Switches magnéticos"],
-      image: "attack-shark-r68-he.png"
-    },
-    {
-      id: "r85he",
-      name: "Attack Shark R85 HE",
-      category: "teclados",
-      edition: "HE 8K",
-      bestPick: false,
-      featured: false,
-      weight: "75%",
-      highlight: "Formato 75% con fila de funciones",
-      specs: ["Rapid Trigger", "8000 Hz", "Hall Effect"],
-      image: "attack-shark-r85-he.png"
+      destacado: false,
+      imagen: "mchose-ace-68-air.png",
+      specs: ["Rapid Trigger", "8000 Hz", "65% Hall Effect"]
     },
     {
       id: "ace68air-v2",
-      name: "MCHOSE Ace 68 Air V2",
-      category: "teclados",
-      edition: "V2 Hall Effect",
+      nombre: "MCHOSE Ace 68 Air V2",
+      categoria: "Teclados",
       bestPick: true,
-      featured: false,
-      weight: "65%",
-      highlight: "Nueva versión de la serie Ace 68 Air",
-      specs: ["Hall Effect", "Rapid Trigger", "8K"],
-      image: "mchose-ace-68-air-v2.png"
+      destacado: false,
+      imagen: "mchose-ace-68-air-v2.png",
+      specs: ["Hall Effect V2", "8000 Hz", "Rapid Trigger"]
+    },
+    {
+      id: "r68he",
+      nombre: "Attack Shark R68 HE",
+      categoria: "Teclados",
+      bestPick: false,
+      destacado: true,
+      imagen: "attack-shark-r68-he.png",
+      specs: ["Rapid Trigger", "8000 Hz", "Formato compacto"]
+    },
+    {
+      id: "r85he",
+      nombre: "Attack Shark R85 HE",
+      categoria: "Teclados",
+      bestPick: false,
+      destacado: false,
+      imagen: "attack-shark-r85-he.png",
+      specs: ["Formato 75%", "Rapid Trigger", "8000 Hz"]
     },
     {
       id: "mad60he-v2",
-      name: "MADLIONS MAD60 HE V2",
-      category: "teclados",
-      edition: "V2 HE",
+      nombre: "MADLIONS MAD60 HE V2",
+      categoria: "Teclados",
       bestPick: false,
-      featured: false,
-      weight: "60%",
-      highlight: "Formato compacto para setups competitivos",
-      specs: ["Hall Effect", "Rapid Trigger", "8K"],
-      image: "madlions-mad60-he-v2.png"
-    },
-    {
-      id: "r5-ultra",
-      name: "Attack Shark R5 Ultra",
-      category: "mouses",
-      edition: "Carbon Fiber",
-      bestPick: true,
-      featured: true,
-      weight: "39 g",
-      highlight: "Construcción de fibra de carbono ultraligera",
-      specs: ["PAW3950 MAX", "8000 Hz", "39 gramos"],
-      image: "attack-shark-r5-ultra.png"
+      destacado: false,
+      imagen: "madlions-mad60-he-v2.png",
+      specs: ["Hall Effect V2", "Rapid Trigger", "8000 Hz"]
     },
     {
       id: "mchose-a7",
-      name: "MCHOSE A7 V2 Ultra",
-      category: "mouses",
-      edition: "Ultra+",
+      nombre: "MCHOSE A7 V2 Ultra",
+      categoria: "Mouses",
       bestPick: true,
-      featured: true,
-      weight: "59 g",
-      highlight: "Mouse inalámbrico para gaming competitivo",
-      specs: ["PAW3950", "8000 Hz", "Omron 100M"],
-      image: "mchose-a7-v2-ultra.png"
+      destacado: true,
+      imagen: "mchose-a7-v2-ultra.png",
+      specs: ["PAW3950", "8000 Hz Wireless", "59 g"]
     },
     {
       id: "mchose-a7-re",
-      name: "MCHOSE A7 Ultra (RE)",
-      category: "mouses",
-      edition: "RE Edition",
+      nombre: "MCHOSE A7 Ultra (RE)",
+      categoria: "Mouses",
       bestPick: true,
-      featured: false,
-      weight: "Consultar",
-      highlight: "Edición RE con sensor de alto rendimiento",
-      specs: ["PAW3950", "8000 Hz", "Diseño RE"],
-      image: "mchose-a7-ultra-re.png"
+      destacado: false,
+      imagen: "mchose-a7-ultra-re.png",
+      specs: ["PAW3950", "8000 Hz", "SuperGlide"]
     },
     {
       id: "kunlun-x5",
-      name: "AULA Kunlun X5",
-      category: "mouses",
-      edition: "PAW3955 EVO",
+      nombre: "AULA Kunlun X5",
+      categoria: "Mouses",
       bestPick: true,
-      featured: true,
-      weight: "65 g aprox.",
-      highlight: "Clics electromagnéticos y tecnología háptica",
-      specs: ["PAW3955 EVO", "Dual 8K", "Tecnología háptica"],
-      image: "aula-kunlun-x5.png"
+      destacado: true,
+      imagen: "aula-kunlun-x5.png",
+      specs: ["PAW3955 EVO", "Dual 8K", "Clics hápticos"]
+    },
+    {
+      id: "r5-ultra",
+      nombre: "Attack Shark R5 Ultra",
+      categoria: "Mouses",
+      bestPick: true,
+      destacado: false,
+      imagen: "attack-shark-r5-ultra.png",
+      specs: ["Fibra de carbono", "39 g", "PAW3950 + 8K"]
     },
     {
       id: "v2-air",
-      name: "Attack Shark V2 Air",
-      category: "mouses",
-      edition: "Air Edition",
+      nombre: "Attack Shark V2 Air",
+      categoria: "Mouses",
       bestPick: false,
-      featured: true,
-      weight: "52 g",
-      highlight: "Diseño ligero para movimientos rápidos",
-      specs: ["PAW3955 MAX", "Dual 8K", "Tri-Mode"],
-      image: "attack-shark-v2-air.png"
+      destacado: false,
+      imagen: "attack-shark-v2-air.png",
+      specs: ["Diseño ultraligero", "PAW3955MAX", "Tri-Mode"]
     },
     {
       id: "atk-a9",
-      name: "ATK A9",
-      category: "mouses",
-      edition: "Tri-Mode",
+      nombre: "ATK A9",
+      categoria: "Mouses",
       bestPick: false,
-      featured: true,
-      weight: "Consultar",
-      highlight: "Diseño simétrico para diferentes estilos de agarre",
-      specs: ["Sensor según versión", "Conectividad Tri-Mode"],
-      image: "atk-a9.png"
+      destacado: true,
+      imagen: "atk-a9.png",
+      specs: ["Diseño simétrico", "Tri-Mode", "Sensor de alto rendimiento"]
     },
     {
       id: "atk-x1",
-      name: "ATK X1",
-      category: "mouses",
-      edition: "Ultra",
+      nombre: "ATK X1",
+      categoria: "Mouses",
       bestPick: false,
-      featured: false,
-      weight: "Consultar",
-      highlight: "Mouse gaming de diseño competitivo",
-      specs: ["Sensor según versión", "Conectividad Tri-Mode"],
-      image: "atk-x1.png"
+      destacado: false,
+      imagen: "atk-x1.png",
+      specs: ["PAW3950", "8000 Hz", "Diseño competitivo"]
     },
     {
       id: "atk-r1",
-      name: "ATK VXE Dragonfly R1",
-      category: "mouses",
-      edition: "Dragonfly Series",
+      nombre: "ATK VXE Dragonfly R1",
+      categoria: "Mouses",
       bestPick: false,
-      featured: false,
-      weight: "Consultar",
-      highlight: "Diseño ligero y versátil",
-      specs: ["Sensor según versión", "Conectividad según versión"],
-      image: "atk-vxe-dragonfly-r1.png"
+      destacado: false,
+      imagen: "atk-vxe-dragonfly-r1.png",
+      specs: ["Diseño ultraligero", "Tri-Mode", "Sensor competitivo"]
     }
   ];
 
-  // ELEMENTOS HTML
   const grid = document.querySelector("#productos-grid");
+  const filterButtons = [...document.querySelectorAll(".filter-btn")];
   const searchInput = document.querySelector("#search-input");
-  const filterButtons = document.querySelectorAll(".filter-btn");
   const cartDrawer = document.querySelector("#cart-drawer");
-  const cartItems = document.querySelector("#cart-items");
   const cartCount = document.querySelector("#cart-count");
+  const cartItems = document.querySelector("#cart-items");
+  const checkout = document.querySelector("#checkout-whatsapp");
   const cartOpen = document.querySelector("#cart-open");
-  const checkoutLink = document.querySelector("#checkout-whatsapp");
-  const cartMessage = document.querySelector("#cart-message");
 
-  if (!grid) {
-    console.error("KIROSTORE: No se encontró #productos-grid.");
-    return;
-  }
+  const normalize = value => String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
 
-  // NORMALIZAR TEXTO
-  const normalize = (value) =>
-    String(value || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .trim();
-
-  // CARRITO
-  function loadCart() {
+  const loadCart = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
       if (!Array.isArray(saved)) return [];
 
       return saved
-        .filter(item =>
-          item &&
-          PRODUCTS.some(product => product.id === item.id)
-        )
+        .filter(item => item && productos.some(p => p.id === item.id))
         .map(item => ({
           id: item.id,
           qty: Math.max(1, Math.min(99, Number(item.qty) || 1))
@@ -232,142 +171,114 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch {
       return [];
     }
-  }
+  };
 
   let cart = loadCart();
   let activeFilter = "todos";
 
-  function saveCart() {
+  const productImage = (product) => IMAGE_BASE + product.imagen;
+
+  const saveCart = () => {
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch (error) {
       console.warn("No se pudo guardar el carrito:", error);
     }
-  }
+  };
 
-  function updateCartCount() {
-    if (!cartCount) return;
+  const openCart = open => {
+    cartDrawer.classList.toggle("is-open", open);
+    cartDrawer.setAttribute("aria-hidden", String(!open));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  };
 
-    const total = cart.reduce((sum, item) => sum + item.qty, 0);
-    cartCount.textContent = total;
-  }
-
-  function openCart() {
-    if (!cartDrawer) return;
-
-    cartDrawer.classList.add("open");
-    cartDrawer.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeCart() {
-    if (!cartDrawer) return;
-
-    cartDrawer.classList.remove("open");
-    cartDrawer.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  function showMessage(message) {
-    if (!cartMessage) return;
-
-    cartMessage.textContent = message;
-    cartMessage.classList.add("cart-toast");
-  }
-
-  function updateCheckout() {
-    if (!checkoutLink) return;
-
+  const buildWhatsAppUrl = () => {
     const lines = [
-      "Hola KIROSTORE, quiero realizar el siguiente pedido:"
+      "Hola KIROSTORE, quiero realizar este pedido:",
+      ""
     ];
 
     cart.forEach(item => {
-      const product = PRODUCTS.find(p => p.id === item.id);
-
-      if (product) {
-        lines.push(`- ${product.name} x${item.qty}`);
-      }
+      const product = productos.find(p => p.id === item.id);
+      if (product) lines.push(`${product.nombre} x${item.qty}`);
     });
 
-    checkoutLink.href =
-      `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
-  }
+    return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
 
-  function renderCart() {
-    updateCartCount();
-
-    if (!cartItems) return;
+  const renderCart = () => {
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartCount.textContent = total;
 
     cartItems.replaceChildren();
 
     if (cart.length === 0) {
       const empty = document.createElement("p");
-      empty.className = "muted";
       empty.textContent = "Tu carrito está vacío.";
       cartItems.appendChild(empty);
+      checkout.href = "#";
+      return;
     }
 
     cart.forEach(item => {
-      const product = PRODUCTS.find(p => p.id === item.id);
+      const product = productos.find(p => p.id === item.id);
       if (!product) return;
 
       const row = document.createElement("div");
       row.className = "cart-item";
 
       const img = document.createElement("img");
-      img.src = IMAGE_BASE + product.image;
-      img.alt = product.name;
-      img.loading = "lazy";
-
+      img.src = productImage(product);
+      img.alt = product.nombre;
       img.onerror = () => {
-        img.removeAttribute("src");
-        img.alt = "Imagen no disponible";
+        img.onerror = null;
+        img.style.visibility = "hidden";
       };
 
       const info = document.createElement("div");
-      info.className = "cart-item-info";
-
       const name = document.createElement("strong");
-      name.textContent = product.name;
+      name.textContent = product.nombre;
 
-      const quantity = document.createElement("p");
-      quantity.className = "muted";
-      quantity.textContent = `Cantidad: ${item.qty}`;
+      const category = document.createElement("p");
+      category.className = "product-category";
+      category.textContent = product.categoria;
 
-      info.append(name, quantity);
+      const qty = document.createElement("div");
+      qty.className = "cart-qty";
 
-      const actions = document.createElement("div");
-      actions.className = "cart-actions";
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.textContent = "−";
+      minus.setAttribute("aria-label", "Restar unidad");
 
-      const decrease = document.createElement("button");
-      decrease.type = "button";
-      decrease.textContent = "−";
-      decrease.setAttribute("aria-label", "Restar uno");
+      const number = document.createElement("span");
+      number.textContent = item.qty;
 
-      decrease.addEventListener("click", () => {
-        if (item.qty > 1) item.qty--;
-        else cart = cart.filter(x => x.id !== item.id);
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.textContent = "+";
+      plus.setAttribute("aria-label", "Agregar unidad");
 
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "✕";
+      remove.setAttribute("aria-label", "Eliminar producto");
+
+      minus.addEventListener("click", () => {
+        if (item.qty <= 1) {
+          cart = cart.filter(x => x.id !== item.id);
+        } else {
+          item.qty--;
+        }
         saveCart();
         renderCart();
       });
 
-      const increase = document.createElement("button");
-      increase.type = "button";
-      increase.textContent = "+";
-      increase.setAttribute("aria-label", "Agregar uno");
-
-      increase.addEventListener("click", () => {
+      plus.addEventListener("click", () => {
         item.qty = Math.min(99, item.qty + 1);
         saveCart();
         renderCart();
       });
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.textContent = "×";
-      remove.setAttribute("aria-label", "Eliminar producto");
 
       remove.addEventListener("click", () => {
         cart = cart.filter(x => x.id !== item.id);
@@ -375,220 +286,153 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCart();
       });
 
-      actions.append(decrease, increase, remove);
-      row.append(img, info, actions);
+      qty.append(minus, number, plus);
+      info.append(name, category, qty);
+      row.append(img, info, remove);
       cartItems.appendChild(row);
     });
 
-    updateCheckout();
-  }
+    checkout.href = buildWhatsAppUrl();
+  };
 
-  function addToCart(productId, button) {
-    const existing = cart.find(item => item.id === productId);
+  const addToCart = id => {
+    const existing = cart.find(item => item.id === id);
 
     if (existing) {
       existing.qty = Math.min(99, existing.qty + 1);
     } else {
-      cart.push({ id: productId, qty: 1 });
+      cart.push({ id, qty: 1 });
     }
 
     saveCart();
     renderCart();
+    openCart(true);
+  };
 
-    if (button) {
-      const originalText = button.textContent;
-      button.textContent = "AGREGADO ✓";
-      button.disabled = true;
+  const renderProducts = () => {
+    const query = normalize(searchInput.value);
 
-      setTimeout(() => {
-        button.textContent = originalText;
-        button.disabled = false;
-      }, 900);
-    }
-  }
+    const filtered = productos.filter(product => {
+      const category = normalize(product.categoria);
 
-  // CREAR TARJETAS
-  function createProductCard(product, index) {
-    const card = document.createElement("article");
-    card.className = "card mirror-glass";
-    card.style.animationDelay = `${Math.min(index * 35, 350)}ms`;
-
-    const img = document.createElement("img");
-    img.src = IMAGE_BASE + product.image;
-    img.alt = product.name;
-    img.loading = "lazy";
-    img.decoding = "async";
-
-    img.onerror = () => {
-      console.error(
-        `KIROSTORE: No se pudo cargar ${IMAGE_BASE + product.image}`
-      );
-
-      img.removeAttribute("src");
-      img.alt = `${product.name} - imagen no disponible`;
-      img.style.objectFit = "contain";
-    };
-
-    if (product.bestPick) {
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = "BEST PICK";
-      card.appendChild(img);
-      card.appendChild(badge);
-    } else {
-      card.appendChild(img);
-    }
-
-    const title = document.createElement("strong");
-    title.textContent = product.name;
-
-    const edition = document.createElement("p");
-    edition.className = "edition";
-    edition.textContent = product.edition;
-
-    const weight = document.createElement("p");
-    weight.className = "weight-tag";
-    weight.textContent =
-      `${product.category === "mouses" ? "Peso" : "Formato"}: ${product.weight}`;
-
-    const highlight = document.createElement("p");
-    highlight.className = "highlight";
-    highlight.textContent = product.highlight;
-
-    const category = document.createElement("p");
-    category.className = "muted";
-    category.textContent = product.category;
-
-    const specs = document.createElement("p");
-    specs.className = "specs";
-    specs.textContent = product.specs.join(" · ");
-
-    const addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.className = "add-btn";
-    addButton.textContent = "Agregar al carrito";
-
-    addButton.addEventListener("click", () => {
-      addToCart(product.id, addButton);
-    });
-
-    const waLink = document.createElement("a");
-    waLink.className = "wa-product";
-    waLink.textContent = "Consultar por WhatsApp";
-    waLink.href =
-      `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
-        `Hola KIROSTORE, me interesa ${product.name}. ¿Está disponible?`
-      )}`;
-    waLink.target = "_blank";
-    waLink.rel = "noopener noreferrer";
-
-    card.append(
-      title,
-      edition,
-      weight,
-      highlight,
-      category,
-      specs,
-      addButton,
-      waLink
-    );
-
-    return card;
-  }
-
-  // FILTROS Y BÚSQUEDA
-  function renderProducts() {
-    const query = normalize(searchInput?.value || "");
-
-    const filtered = PRODUCTS.filter(product => {
-      const matchesCategory =
+      const matchesFilter =
         activeFilter === "todos" ||
+        (activeFilter === "teclados" && category === "teclados") ||
+        (activeFilter === "mouses" && category === "mouses") ||
+        (activeFilter === "accesorios" && category === "accesorios") ||
         (activeFilter === "best-picks" && product.bestPick) ||
-        (activeFilter === "destacados" && product.featured) ||
-        product.category === activeFilter;
+        (activeFilter === "destacados" && product.destacado);
 
-      const searchable = normalize([
-        product.name,
-        product.category,
-        product.edition,
-        product.weight,
-        product.highlight,
+      const text = normalize([
+        product.nombre,
+        product.categoria,
         ...product.specs
       ].join(" "));
 
-      return matchesCategory && searchable.includes(query);
+      return matchesFilter && (!query || text.includes(query));
     });
 
     grid.replaceChildren();
 
-    if (filtered.length === 0) {
+    if (!filtered.length) {
       const empty = document.createElement("p");
-      empty.className = "muted";
       empty.textContent = "No se encontraron productos.";
       grid.appendChild(empty);
       return;
     }
 
     filtered.forEach((product, index) => {
-      grid.appendChild(createProductCard(product, index));
-    });
-  }
+      const card = document.createElement("article");
+      card.className = "product-card mirror-glass";
+      card.style.animationDelay = `${Math.min(index * 35, 350)}ms`;
 
-  // EVENTOS DE FILTROS
+      const img = document.createElement("img");
+      img.src = productImage(product);
+      img.alt = product.nombre;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.onerror = null;
+        img.alt = product.nombre + " - imagen no disponible";
+        img.style.opacity = ".25";
+      };
+
+      const title = document.createElement("h3");
+      title.textContent = product.nombre;
+
+      const category = document.createElement("span");
+      category.className = "product-category";
+      category.textContent = product.categoria;
+
+      const specs = document.createElement("ul");
+
+      product.specs.forEach(spec => {
+        const li = document.createElement("li");
+        li.textContent = spec;
+        specs.appendChild(li);
+      });
+
+      const addButton = document.createElement("button");
+      addButton.type = "button";
+      addButton.textContent = "Agregar al carrito";
+      addButton.addEventListener("click", () => addToCart(product.id));
+
+      const wa = document.createElement("a");
+      wa.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("Hola KIROSTORE, me interesa " + product.nombre)}`;
+      wa.target = "_blank";
+      wa.rel = "noopener noreferrer";
+      wa.textContent = "Consultar por WhatsApp";
+
+      card.appendChild(img);
+
+      if (product.bestPick) {
+        const badge = document.createElement("span");
+        badge.className = "best-pick";
+        badge.textContent = "BEST PICK";
+        card.appendChild(badge);
+      }
+
+      card.append(title, category, specs, addButton, wa);
+      grid.appendChild(card);
+    });
+  };
+
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
       activeFilter = normalize(button.dataset.filter);
 
-      filterButtons.forEach(btn => {
-        btn.classList.toggle("active", btn === button);
+      filterButtons.forEach(b => {
+        b.classList.toggle("active", b === button);
       });
 
       renderProducts();
     });
   });
 
-  // BUSCADOR
-  if (searchInput) {
-    searchInput.addEventListener("input", renderProducts);
-  }
+  searchInput.addEventListener("input", renderProducts);
+  cartOpen.addEventListener("click", () => openCart(true));
 
-  // ABRIR CARRITO
-  if (cartOpen) {
-    cartOpen.addEventListener("click", openCart);
-  }
-
-  // CERRAR CARRITO
   document.querySelectorAll("[data-cart-close]").forEach(button => {
-    button.addEventListener("click", closeCart);
+    button.addEventListener("click", () => openCart(false));
   });
 
-  if (cartDrawer) {
-    cartDrawer.addEventListener("click", event => {
-      if (event.target === cartDrawer) closeCart();
-    });
-  }
+  cartDrawer.addEventListener("click", event => {
+    if (event.target === cartDrawer) openCart(false);
+  });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeCart();
+    if (event.key === "Escape") openCart(false);
   });
 
-  // CHECKOUT WHATSAPP
-  if (checkoutLink) {
-    checkoutLink.addEventListener("click", event => {
-      if (cart.length === 0) {
-        event.preventDefault();
-        showMessage("Agrega al menos un producto antes de continuar.");
-        return;
-      }
+  checkout.addEventListener("click", event => {
+    if (!cart.length) {
+      event.preventDefault();
+      openCart(true);
+      return;
+    }
 
-      updateCheckout();
-    });
-  }
+    checkout.href = buildWhatsAppUrl();
+  });
 
-  // INICIAR TIENDA
   renderProducts();
   renderCart();
-
-  console.log("KIROSTORE cargado correctamente.");
-  console.log(`${PRODUCTS.length} productos registrados.`);
 });
