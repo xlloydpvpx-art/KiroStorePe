@@ -4,35 +4,317 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KIROSTORE</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121926;
+      --card: #161f30;
+      --txt: #eef3fa;
+      --muted: #98a6bd;
+      --acc: #00e5ff;
+      --line: #27354d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .logo span { color: var(--acc); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, button {
+      background: var(--card);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    input { cursor: text; min-width: 200px; }
+    button.active {
+      border-color: var(--acc);
+      color: var(--acc);
+      background: rgba(0, 229, 255, 0.1);
+    }
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    #productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    .badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #06131a;
+      background: var(--acc);
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; text-transform: capitalize; }
+    .add-btn { margin-top: auto; width: 100%; font-weight: 700; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      justify-content: flex-end;
+      background: rgba(0, 0, 0, 0.65);
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      width: min(390px, 100%);
+      height: 100%;
+      background: var(--panel);
+      border-left: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-head, .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    #cart-items {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    #checkout-whatsapp {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--acc);
+      color: #051118;
+    }
+    footer {
+      max-width: 1260px;
+      margin: 32px auto 24px;
+      padding: 0 24px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
 </head>
 <body>
   <header>
-    <!-- Header content -->
+    <div class="logo">KIRO<span>STORE</span></div>
+    <div class="controls">
+      <input id="search-input" type="search" placeholder="Buscar...">
+      <button id="cart-open" type="button">Carrito (<span id="cart-count">0</span>)</button>
+    </div>
   </header>
-  <div class="logo">KIROSTORE</div>
+
+  <main>
+    <div class="controls" id="filters">
+      <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
+      <button class="filter-btn" data-filter="teclados" type="button">Teclados</button>
+      <button class="filter-btn" data-filter="mouses" type="button">Mouses</button>
+      <button class="filter-btn" data-filter="accesorios" type="button">Accesorios</button>
+      <button class="filter-btn" data-filter="best-picks" type="button">Best Picks</button>
+      <button class="filter-btn" data-filter="destacados" type="button">Destacados</button>
+    </div>
+    <div id="productos-grid"></div>
+  </main>
+
+  <div id="cart-drawer" class="overlay" aria-hidden="true">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <strong>Tu pedido</strong>
+        <button data-cart-close type="button">Close</button>
+      </div>
+      <div id="cart-items"></div>
+      <a id="checkout-whatsapp" href="#" target="_blank" rel="noopener">Checkout por WhatsApp</a>
+    </aside>
+  </div>
+
   <footer>
-    <!-- Footer content -->
+    <span>KIROSTORE · Periféricos gaming</span>
+    <span>WhatsApp: +51 923 950 097</span>
   </footer>
-  <div id="cart-drawer" class="overlay">
-    <button data-cart-close>Close</button>
-    <!-- Cart content -->
-  </div>
 
-  <div id="productos-grid">
-    <!-- Product cards -->
-  </div>
+  <script>
+    const WA_PHONE = "51923950097";
+    const STORAGE_KEY = "kirostore_cart";
+    const PRODUCTS = [
+      { id: 1, name: "MCHOSE MIX87", cat: "teclados", best: true, feat: true, img: "images/prod-1.jpg" },
+      { id: 2, name: "Attack Shark X87 Ultra", cat: "teclados", best: true, feat: false, img: "images/prod-2.jpg" },
+      { id: 3, name: "Teclado Rapid Trigger 60%", cat: "teclados", best: false, feat: true, img: "images/prod-3.jpg" },
+      { id: 4, name: "Teclado Custom 75% Hall", cat: "teclados", best: false, feat: false, img: "images/prod-4.jpg" },
+      { id: 5, name: "Mouse Ultraligero 8K", cat: "mouses", best: true, feat: true, img: "images/prod-5.jpg" },
+      { id: 6, name: "Mouse Wireless Pro Sensor", cat: "mouses", best: false, feat: true, img: "images/prod-6.jpg" },
+      { id: 7, name: "Mouse Ergo Esports", cat: "mouses", best: false, feat: false, img: "images/prod-7.jpg" },
+      { id: 8, name: "Mouse Simétrico Matte", cat: "mouses", best: false, feat: false, img: "images/prod-8.jpg" },
+      { id: 9, name: "Deskmat Control XL", cat: "accesorios", best: true, feat: false, img: "images/prod-9.jpg" },
+      { id: 10, name: "Set Switches TaiShan GT", cat: "accesorios", best: false, feat: true, img: "images/prod-10.jpg" },
+      { id: 11, name: "Cable Aviator Coiled", cat: "accesorios", best: false, feat: false, img: "images/prod-11.jpg" },
+      { id: 12, name: "Skates PTFE Repuesto", cat: "accesorios", best: false, feat: false, img: "images/prod-12.jpg" }
+    ];
 
-  <button class="filter-btn" data-filter="todos">Todos</button>
-  <button class="filter-btn" data-filter="teclados">Teclados</button>
-  <button class="filter-btn" data-filter="mouses">Mouses</button>
-  <button class="filter-btn" data-filter="accesorios">Accesorios</button>
-  <button class="filter-btn" data-filter="best-picks">Best Picks</button>
-  <button class="filter-btn" data-filter="destacados">Destacados</button>
+    let activeFilter = "todos";
+    let query = "";
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-  <input id="search-input" type="text" placeholder="Buscar...">
-  <span id="cart-count">0</span>
-  <a id="checkout-whatsapp" href="#">Checkout</a>
-  <script src="js/app.js" defer></script>
+    const grid = document.getElementById("productos-grid");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    const checkoutLink = document.getElementById("checkout-whatsapp");
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, qty: 1 });
+      saveCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+    }
+
+    function renderCart() {
+      const total = cart.reduce((acc, item) => acc + item.qty, 0);
+      cartCount.textContent = total;
+      if (!cart.length) {
+        cartItems.innerHTML = '<p class="muted">Tu carrito está vacío.</p>';
+        checkoutLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola KIROSTORE, quiero consultar disponibilidad.")}`;
+        return;
+      }
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div class="muted">Cantidad: ${item.qty}</div>
+          </div>
+          <button type="button" onclick="removeFromCart(${item.id})">Quitar</button>
+        </div>
+      `).join("");
+      const lines = cart.map(item => `- ${item.name} (x${item.qty})`).join("\n");
+      checkoutLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola KIROSTORE, quiero consultar por:\n" + lines)}`;
+    }
+
+    function renderProducts() {
+      const filtered = PRODUCTS.filter(p => {
+        const matchFilter =
+          activeFilter === "todos" ||
+          (activeFilter === "best-picks" && p.best) ||
+          (activeFilter === "destacados" && p.feat) ||
+          p.cat === activeFilter;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        return matchFilter && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+          ${p.best ? '<span class="badge">BEST PICK</span>' : ""}
+          <strong>${p.name}</strong>
+          <p class="muted">${p.cat}</p>
+          <button class="add-btn" type="button" onclick="addToCart(${p.id})">Agregar al carrito</button>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      query = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById("cart-open").addEventListener("click", () => cartDrawer.classList.add("open"));
+    document.querySelectorAll("[data-cart-close]").forEach(btn => {
+      btn.addEventListener("click", () => cartDrawer.classList.remove("open"));
+    });
+    cartDrawer.addEventListener("click", e => {
+      if (e.target === cartDrawer) cartDrawer.classList.remove("open");
+    });
+
+    window.addToCart = addToCart;
+    window.removeFromCart = removeFromCart;
+
+    renderProducts();
+    renderCart();
+  </script>
 </body>
 </html>
