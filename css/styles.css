@@ -1,318 +1,455 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const CART_KEY = "kirostore_cart";
-  const WHATSAPP_PHONE = "51923950097";
-  const FALLBACK_BASE = "https://placehold.co";
 
-  const productos = [
-    {
-      id: "mad60he",
-      nombre: "MADLIONS MAD60 HE",
-      categoria: "Teclados",
-      bestPick: true,
-      imagen: "assets/productos/madlions-mad60-he.png",
-      specs: ["Rapid Trigger 0.02mm", "8000 Hz", "60% Magnético"]
-    },
-    {
-      id: "mad60he-v2",
-      nombre: "MADLIONS MAD60 HE V2",
-      categoria: "Teclados",
-      bestPick: false,
-      imagen: "assets/productos/madlions-mad60-he-v2.png",
-      specs: ["Rapid Trigger 0.01mm", "8000 Hz", "60% Magnético"]
-    },
-    {
-      id: "aula-mini60he",
-      nombre: "AULA Mini 60 HE Max",
-      categoria: "Teclados",
-      bestPick: true,
-      imagen: "assets/productos/aula-mini-60-he-max.png",
-      specs: ["Tri-Mode 2.4G/BT/USB", "Rapid Trigger 0.01mm", "8000 Hz"]
-    },
-    {
-      id: "ace68air",
-      nombre: "MCHOSE Ace 68 Air",
-      categoria: "Teclados",
-      bestPick: true,
-      imagen: "assets/productos/mchose-ace-68-air.png",
-      specs: ["Rapid Trigger 0.001mm", "8000 Hz", "65% Hall Effect"]
-    },
-    {
-      id: "ace68air-v2",
-      nombre: "MCHOSE Ace 68 Air V2",
-      categoria: "Teclados",
-      bestPick: true,
-      imagen: "assets/productos/mchose-ace-68-air-v2.png",
-      specs: ["V2 8K RT", "65% Hall Effect", "Ultraligero"]
-    },
-    {
-      id: "r68he",
-      nombre: "Attack Shark R68 HE",
-      categoria: "Teclados",
-      bestPick: false,
-      imagen: "assets/productos/attack-shark-r68-he.png",
-      specs: ["Rapid Trigger 0.01mm", "8000 Hz", "65% Magnético"]
-    },
-    {
-      id: "r85he",
-      nombre: "Attack Shark R85 HE",
-      categoria: "Teclados",
-      bestPick: false,
-      imagen: "assets/productos/attack-shark-r85-he.png",
-      specs: ["Formato 75%", "Rapid Trigger 0.01mm", "8000 Hz"]
-    },
-    {
-      id: "r5-ultra",
-      nombre: "Attack Shark R5 Ultra",
-      categoria: "Mouses",
-      bestPick: true,
-      imagen: "assets/productos/attack-shark-r5-ultra.png",
-      specs: ["Fibra de Carbono", "39g", "PAW3950 + 8K Hz"]
-    },
-    {
-      id: "mchose-a7-v2",
-      nombre: "MCHOSE A7 V2 Ultra",
-      categoria: "Mouses",
-      bestPick: true,
-      imagen: "assets/productos/mchose-a7-v2-ultra.png",
-      specs: ["8000 Hz Wireless", "PAW3950", "59g Ultraligero"]
-    },
-    {
-      id: "mchose-a7-re",
-      nombre: "MCHOSE A7 Ultra RE",
-      categoria: "Mouses",
-      bestPick: false,
-      imagen: "assets/productos/mchose-a7-ultra-re.png",
-      specs: ["8000 Hz Wireless", "PAW3950", "Edición Especial"]
-    },
-    {
-      id: "kunlun-x5",
-      nombre: "AULA Kunlun X5",
-      categoria: "Mouses",
-      bestPick: true,
-      imagen: "assets/productos/aula-kunlun-x5.png",
-      specs: ["8000 Hz", "PAW3950", "Ergonómico Pro"]
-    },
-    {
-      id: "v2-air",
-      nombre: "Attack Shark V2 Air",
-      categoria: "Mouses",
-      bestPick: false,
-      imagen: "assets/productos/attack-shark-v2-air.png",
-      specs: ["Ultraligero 49g", "PAW3395", "Tri-Mode"]
-    },
-    {
-      id: "atk-x1",
-      nombre: "ATK Blazing Sky X1",
-      categoria: "Mouses",
-      bestPick: true,
-      imagen: "assets/productos/atk-x1.png",
-      specs: ["8000 Hz", "PAW3950", "Ultraligero"]
-    },
-    {
-      id: "atk-a9",
-      nombre: "ATK A9",
-      categoria: "Mouses",
-      bestPick: false,
-      imagen: "assets/productos/atk-a9.png",
-      specs: ["Wireless", "Sensor Pro", "Ergonómico"]
-    },
-    {
-      id: "atk-dragonfly-r1",
-      nombre: "ATK VXE Dragonfly R1",
-      categoria: "Mouses",
-      bestPick: false,
-      imagen: "assets/productos/atk-vxe-dragonfly-r1.png",
-      specs: ["PAW3395", "Ultraligero", "Wireless"]
-    }
-  ];
+:root {
+  --bg: #050506;
+  --surface: rgba(255,255,255,.045);
+  --surface-strong: rgba(255,255,255,.09);
+  --drawer-bg: #0b0b0e;
+  --txt: #f5f5f7;
+  --muted: rgba(245,245,247,.58);
+  --line: rgba(255,255,255,.13);
+  --line-strong: rgba(255,255,255,.35);
+  --accent: #fff;
+  --ink: #060608;
+}
 
-  const productosGrid = document.querySelector("#productos-grid");
-  const filterButtons = Array.from(document.querySelectorAll(".filter-btn[data-filter]"));
-  const searchInput = document.querySelector("#search-input");
-  const cartDrawer = document.querySelector("#cart-drawer");
-  const cartCount = document.querySelector("#cart-count");
-  const checkoutWhatsapp = document.querySelector("#checkout-whatsapp");
+* { box-sizing: border-box; }
 
-  const normalizeText = (value) =>
-    String(value || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+html {
+  scroll-behavior: smooth;
+}
 
-  const loadCart = () => {
-    try {
-      const raw = localStorage.getItem(CART_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
-      const validIds = new Set(productos.map((p) => p.id));
-      return parsed
-        .filter((item) => item && typeof item.id === "string" && validIds.has(item.id))
-        .map((item) => ({
-          id: item.id,
-          qty: Number.isInteger(item.qty) && item.qty > 0 ? Math.min(item.qty, 99) : 1
-        }));
-    } catch {
-      return [];
-    }
-  };
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "SF Pro Display", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  overflow-x: hidden;
+}
 
-  let cart = loadCart();
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,.10), transparent 38%),
+    radial-gradient(circle at 82% 15%, rgba(255,255,255,.06), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(255,255,255,.08), transparent 45%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
 
-  const saveCart = () => {
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    } catch {}
-  };
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center,black 15%,transparent 85%);
+}
 
-  const notify = (message) => {
-    if (!cartDrawer) return;
-    let toast = cartDrawer.querySelector(".cart-toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "cart-toast";
-      cartDrawer.appendChild(toast);
-    }
-    toast.textContent = message;
-  };
+@keyframes drift {
+  to { transform: translate(2%,2%) scale(1.06); }
+}
 
-  const updateCartCount = () => {
-    if (!cartCount) return;
-    const total = cart.reduce((sum, item) => sum + item.qty, 0);
-    cartCount.textContent = String(total);
-  };
+a { color: inherit; }
 
-  const buildCheckoutUrl = () => {
-    const lines = ["KIROSTORE - NUEVO PEDIDO", "Hola, me interesan los siguientes productos:"];
-    cart.forEach((item) => {
-      const prod = productos.find((p) => p.id === item.id);
-      if (prod) lines.push(`- ${prod.nombre} x${item.qty}`);
-    });
-    return `https://wa.me{WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
-  };
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 5%;
+  background: rgba(8,8,10,.78);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--line);
+}
 
-  const renderCart = () => {
-    updateCartCount();
-    if (!cartDrawer) return;
-    let list = cartDrawer.querySelector(".cart-items");
-    if (!list) {
-      list = document.createElement("div");
-      list.className = "cart-items";
-      const closeBtn = cartDrawer.querySelector("[data-cart-close]");
-      if (closeBtn) closeBtn.insertAdjacentElement("afterend", list);
-      else cartDrawer.prepend(list);
-    }
-    list.replaceChildren();
+.logo {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-decoration: none;
+}
 
-    if (cart.length === 0) {
-      const empty = document.createElement("p");
-      empty.textContent = "Tu carrito está vacío.";
-      list.appendChild(empty);
-      return;
-    }
+.logo span {
+  background: white;
+  color: black;
+  padding: 3px 7px;
+  border-radius: 5px;
+  margin-left: 5px;
+}
 
-    cart.forEach((item) => {
-      const prod = productos.find((p) => p.id === item.id);
-      if (!prod) return;
-      const row = document.createElement("div");
-      row.className = "cart-item";
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
 
-      const img = document.createElement("img");
-      img.src = prod.imagen;
-      img.alt = prod.nombre;
-      img.onerror = function onImgError() {
-        this.onerror = null;
-        this.src = FALLBACK_BASE + encodeURIComponent(this.alt);
-      };
+input, button {
+  font: inherit;
+  color: var(--txt);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
 
-      const name = document.createElement("span");
-      name.textContent = prod.nombre;
+button {
+  cursor: pointer;
+  transition: .2s ease;
+}
 
-      const decBtn = document.createElement("button");
-      decBtn.type = "button";
-      decBtn.textContent = "-";
-      decBtn.addEventListener("click", () => {
-        if (item.qty <= 1) cart = cart.filter((x) => x.id !== item.id);
-        else item.qty -= 1;
-        saveCart();
-        renderCart();
-      });
+button:hover {
+  background: var(--surface-strong);
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
 
-      const qty = document.createElement("span");
-      qty.textContent = String(item.qty);
+input {
+  min-width: 200px;
+  outline: none;
+}
 
-      const incBtn = document.createElement("button");
-      incBtn.type = "button";
-      incBtn.textContent = "+";
-      incBtn.addEventListener("click", () => {
-        item.qty = Math.min(item.qty + 1, 99);
-        saveCart();
-        renderCart();
-      });
+input:focus {
+  border-color: white;
+}
 
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.textContent = "Eliminar";
-      removeBtn.addEventListener("click", () => {
-        cart = cart.filter((x) => x.id !== item.id);
-        saveCart();
-        renderCart();
-      });
+input::placeholder { color: var(--muted); }
 
-      row.append(img, name, decBtn, qty, incBtn, removeBtn);
-      list.appendChild(row);
-    });
-  };
+main {
+  width: min(1260px, 92%);
+  margin: auto;
+}
 
-  const addToCart = (productId, btn) => {
-    const existing = cart.find((item) => item.id === productId);
-    if (existing) existing.qty = Math.min(existing.qty + 1, 99);
-    else cart.push({ id: productId, qty: 1 });
-    saveCart();
-    renderCart();
-    if (btn) {
-      const prev = btn.textContent;
-      btn.textContent = "Agregado";
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = prev;
-        btn.disabled = false;
-      }, 900);
-    }
-  };
+.hero {
+  padding: 85px 0 65px;
+}
 
-  const setCartOpen = (open) => {
-    if (!cartDrawer) return;
-    cartDrawer.classList.toggle("is-open", open);
-    document.documentElement.style.overflow = open ? "hidden" : "";
-  };
+.hero-tag, .eyebrow {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
 
-  let activeFilter = normalizeText(
-    filterButtons.find((b) => b.classList.contains("active"))?.dataset.filter || "todos"
-  );
+.hero h1 {
+  font-size: clamp(2.8rem, 8vw, 6.2rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin: 18px 0;
+}
 
-  const renderProducts = () => {
-    if (!productosGrid) return;
-    const query = normalizeText(searchInput ? searchInput.value : "");
-    const filtered = productos.filter((prod) => {
-      const catNorm = normalizeText(prod.categoria);
-      const matchesFilter =
-        activeFilter === "todos" ||
-        ((activeFilter === "best-picks" || activeFilter === "destacados") && prod.bestPick) ||
-        catNorm === activeFilter;
-      if (!matchesFilter) return false;
-      if (!query) return true;
-      return normalizeText([prod.nombre, prod.categoria, ...prod.specs].join(" ")).includes(query);
-    });
+.hero > p:last-child {
+  color: var(--muted);
+  font-size: 1rem;
+}
 
-    productosGrid.replaceChildren();
-    if (filtered.length === 0) {
-      const empty = document.createElement("p");
-      empty.textContent = "No se encontraron productos con ese filtro o búsqueda.";
-      productosGrid.appendChild(empty);
-      return;
-    }
+.filters {
+  margin: 0 0 55px;
+}
 
-    filtered.forEach((prod) => {
+.filter-btn.active {
+  background: white;
+  color: black;
+  border-color: white;
+  font-weight: 800;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.5rem,4vw,2.3rem);
+  margin: 8px 0 0;
+  letter-spacing: -.04em;
+}
+
+.catalog-label {
+  color: var(--muted);
+  font-size: .68rem;
+  letter-spacing: .15em;
+}
+
+#productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
+  gap: 18px;
+}
+
+.mirror-glass {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 14px 36px rgba(0,0,0,.35);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 16px;
+  gap: 10px;
+  animation: appear .4s ease both;
+  transition: .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--line-strong);
+  box-shadow: 0 22px 48px rgba(0,0,0,.55);
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 215px;
+  object-fit: contain;
+  padding: 9px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.07);
+}
+
+.product-card h3 {
+  margin: 5px 0 0;
+  font-size: 1.05rem;
+}
+
+.product-category {
+  color: var(--muted);
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.product-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.product-card li {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.product-card li::before {
+  content: "— ";
+  color: white;
+}
+
+.best-pick {
+  align-self: flex-start;
+  padding: 5px 10px;
+  background: white;
+  color: black;
+  border-radius: 30px;
+  font-size: .65rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.product-card button {
+  margin-top: auto;
+  background: white;
+  color: black;
+  font-weight: 800;
+}
+
+.product-card a {
+  text-align: center;
+  font-size: .8rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px;
+}
+
+.product-card a:hover { color: white; }
+
+.custom-banner {
+  margin: 75px 0 35px;
+  padding: 50px 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.custom-banner h2 {
+  font-size: clamp(1.8rem,5vw,3rem);
+  margin: 10px 0;
+}
+
+.custom-banner > p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 12px auto 24px;
+}
+
+.wa-cta {
+  display: inline-block;
+  padding: 14px 25px;
+  background: white;
+  color: black;
+  font-weight: 900;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  justify-content: flex-end;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(7px);
+}
+
+.overlay.is-open { display: flex; }
+
+.drawer {
+  width: min(430px,100%);
+  height: 100%;
+  background: var(--drawer-bg);
+  border-left: 1px solid var(--line-strong);
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-head strong { font-size: 1.3rem; }
+
+.drawer-head .eyebrow { margin: 0 0 5px; }
+
+.cart-items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255,255,255,.05);
+}
+
+.cart-item span { font-size: .83rem; }
+
+.cart-item button {
+  padding: 6px 9px;
+}
+
+.cart-qty {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cart-toast {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: .85rem;
+}
+
+#checkout-whatsapp {
+  display: block;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+  background: white;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1260px,92%);
+  margin: 35px auto 0;
+  padding: 24px 0;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+}
+
+footer a { text-decoration: none; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+  header { padding: 13px 4%; }
+  .controls { width: 100%; }
+  input { flex: 1; min-width: 0; }
+  main { width: 92%; }
+  .hero { padding: 60px 0 45px; }
+  .filters { margin-bottom: 35px; }
+  .filter-btn { font-size: .78rem; padding: 9px 11px; }
+  .section-heading { align-items: start; }
+  .catalog-label { display: none; }
+  #productos-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .product-card { padding: 9px; }
+  .product-card img { height: 145px; }
+  .product-card h3 { font-size: .9rem; }
+  .product-card li { font-size: .7rem; }
+  .product-card button { font-size: .75rem; padding: 9px 5px; }
+}
+
+@media(max-width:380px) {
+  #productos-grid { grid-template-columns: 1fr; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
