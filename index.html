@@ -96,18 +96,7 @@
     .highlight { color: var(--acc); font-size: 0.8rem; font-weight: 700; line-height: 1.32; margin: 0; }
     .muted { color: var(--muted); font-size: 0.84rem; margin: 0; text-transform: capitalize; }
     .specs { color: var(--muted); font-size: 0.79rem; line-height: 1.38; margin: 0; }
-    .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
-    .ref-link {
-      text-align: center;
-      text-decoration: none;
-      color: var(--acc);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-    }
-    .add-btn { width: 100%; font-weight: 700; }
+    .add-btn { margin-top: auto; width: 100%; font-weight: 700; }
 
     .custom-banner {
       margin: 34px 0;
@@ -246,145 +235,10 @@
     const WA_PHONE = "51923950097";
     const STORAGE_KEY = "kirostore_cart";
     const PRODUCTS = [
-      { id: 1, name: "MCHOSE Ace 68 Air", edition: "Versión 8K / RT top", cat: "teclados", best: true, feat: true, weight: "~777 g", highlight: "8K polling + Hall Effect ultraligero", specs: "Rapid Trigger · Chasis compacto · Cableado", url: "https://www.mchose.store/products/mchose-ace-68-hall-effect-gaming-keyboard" },
-      { id: 2, name: "AULA Mini 60 HE Max", edition: "Versión HE Max Tri-Modo 8K", cat: "teclados", best: true, feat: false, weight: "60% · 4000 mAh", highlight: "Tri-modo (USB-C / 2.4 GHz / BT) + 8K en 60%", specs: "Hall Effect · Batería 4000 mAh", url: "https://aulagear.com/products/aula-mini60-he" },
-      { id: 3, name: "Attack Shark R68 HE", edition: "Versión HE 8K Pro", cat: "teclados", best: false, feat: true, weight: "60% (66 teclas)", highlight: "66 teclas compactas con 8K y respuesta Hall Effect", specs: "Más espacio para mouse · Cableado", url: "https://attackshark.com/es/products/attack-shark-r68he-carbon-fiber-wired-rapid-trigger-magnetic-switch-keyboard" },
-      { id: 4, name: "Attack Shark R85 HE", edition: "Versión HE 8K Lineal", cat: "teclados", best: false, feat: false, weight: "75% Lineal", highlight: "Layout 75% con fila de funciones + Hall Effect lineal 8K", specs: "Juego competitivo y uso diario", url: "https://attackshark.com/products/attack-shark-r85he-wired-magnetic-switch-rapid-trigger-keyboard" },
-      { id: 5, name: "MADLIONS MAD60 HE", edition: "Versión HE 8K RT / SOCD", cat: "teclados", best: false, feat: true, weight: "60% Compacto", highlight: "Soporte nativo SOCD / Rapid Trigger + 8K", specs: "Formato 60% directo · Cableado", url: "https://madlionskeyboard.com/es/producto/mad60he/" },
-      { id: 6, name: "MCHOSE Ace 68 Air V2", edition: "Versión V2 8K RT", cat: "teclados", best: true, feat: false, weight: "~804 g", highlight: "Evolución V2 con ajuste magnético refinado + 8K", specs: "Hall Effect · Estabilidad de pulsación", url: "https://www.mchose.store/products/mchose-ace-68-v2-hall-effect-gaming-keyboard" },
-      { id: 7, name: "MADLIONS MAD60 HE V2", edition: "Versión V2 HE 8K", cat: "teclados", best: false, feat: false, weight: "60% V2", highlight: "Revisión V2 Hall Effect con 8K de baja latencia", specs: "Rapid Trigger · Chasis 60%", url: "https://madlionskeyboard.com/es/producto/mad60v2-hall-effect-keyboard/" },
-      { id: 8, name: "MCHOSE A7 V2 Ultra", edition: "Versión Ultra+ / 8K", cat: "mouses", best: true, feat: true, weight: "59 g ±2 g", highlight: "Fuerte: balance centrado + dock magnético", specs: "PAW3950 TI (42K DPI) · 8K · Omron 100M · Tri-modo", url: "https://prosmart.com.pe/product/prosmart-bhp-1969780-REG" },
-      { id: 9, name: "MCHOSE A7 Ultra (RE)", edition: "Versión RE PAW3950 / 8K", cat: "mouses", best: true, feat: false, weight: "~56 g", highlight: "Fuerte: recubrimiento SuperGlide + PAW3950", specs: "42K DPI · 8K · Omron 100M · Ergo", url: "https://www.aliexpress.com/item/1005011755822778.html" },
-      { id: 10, name: "AULA Kunlun X5", edition: "Versión PAW3955 EVO / Dual 8K", cat: "mouses", best: false, feat: true, weight: "~65 g (X5 Ultra ~69 g)", highlight: "Fuerte: clics SSHS electromagnéticos + hápticos con Rapid Trigger", specs: "10 act. / 5 hápt. · PAW3955 EVO (56K DPI) · Dual 8K · Tri-modo", url: "https://www.aulagaming.com/products/aula-kunlun-x5-flagship-gaming-mouse" },
-      { id: 11, name: "Attack Shark R5 Ultra", edition: "Versión Carbono PAW3950MAX / 8K", cat: "mouses", best: true, feat: false, weight: "39 g (Carbono)", highlight: "Fuerte: 39 g en fibra de carbono (cero inercia en flicks)", specs: "PAW3950MAX (42K DPI) · 8K · Tri-modo", url: "https://attackshark.com/products/attack-shark-r5ultra-carbon-fibre-wireless-8k-paw3950max-gaming-mouse" },
-      { id: 12, name: "Attack Shark V2 Air", edition: "Versión Air PAW3955MAX", cat: "mouses", best: false, feat: false, weight: "52 ±3 g", highlight: "Fuerte: PAW3955MAX (60K DPI) + dual 8K en ergo ágil", specs: "Ópticos Omron · Tri-modo", url: "https://attackshark.com/es/products/attack-shark-v2-air-wireless-gaming-mouse" },
-      { id: 13, name: "ATK A9", edition: "Versión Tri-Modo Top / Ultimate", cat: "mouses", best: false, feat: true, weight: "Desde ~39 g (según edición)", highlight: "Fuerte: simétrico versátil con tri-modo y hasta 8K", specs: "PAW3950/3955 según variante", url: "https://www.atk.store/es-es/products/raton-inalambrico-ultraligero-atk-dragonfly-a9-ultimate" },
-      { id: 14, name: "ATK X1", edition: "Versión Ultra PAW3950 / 8K", cat: "mouses", best: false, feat: false, weight: "49–54 g según variante", highlight: "Fuerte: PAW3950 Ultra + 8K en chasis simétrico rápido", specs: "Ópticos ATK · Tri-modo", url: "https://www.atk.store/es-es/products/raton-inalambrico-esports-atk-blazing-sky-x1-v2-series" },
-      { id: 15, name: "ATK VXE Dragonfly R1", edition: "Versión Top / Pro Max / PAW3950", cat: "mouses", best: false, feat: false, weight: "~48–55 g según variante", highlight: "Fuerte: formato compacto para giros instantáneos", specs: "PAW3395/3950 o Xhero según lote", url: "https://www.atk.store/es-es/products/vxe-dragonfly-r1-series-wireless-mouse" }
-    ];
-
-    function svgPlaceholder(cat) {
-      const label = cat === "mouses" ? "MOUSE" : "TECLADO";
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><rect width="400" height="220" fill="#121926"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#98a6bd" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="4">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    let activeFilter = "todos";
-    let query = "";
-    let cart = [];
-    try {
-      cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    } catch (_) {
-      cart = [];
-    }
-
-    const grid = document.getElementById("productos-grid");
-    const cartDrawer = document.getElementById("cart-drawer");
-    const cartItems = document.getElementById("cart-items");
-    const cartCount = document.getElementById("cart-count");
-    const checkoutLink = document.getElementById("checkout-whatsapp");
-
-    function saveCart() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
-      renderCart();
-    }
-
-    function addToCart(id) {
-      const prod = PRODUCTS.find(p => p.id === id);
-      if (!prod) return;
-      const existing = cart.find(item => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: prod.id, name: `${prod.name} (${prod.edition})`, qty: 1 });
-      saveCart();
-    }
-
-    function removeFromCart(id) {
-      cart = cart.filter(item => item.id !== id);
-      saveCart();
-    }
-
-    function renderCart() {
-      const total = cart.reduce((acc, item) => acc + item.qty, 0);
-      cartCount.textContent = total;
-      if (!cart.length) {
-        cartItems.innerHTML = '<p class="muted">Tu carrito está vacío.</p>';
-        checkoutLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola KIROSTORE, quiero consultar disponibilidad.")}`;
-        return;
-      }
-      cartItems.innerHTML = cart.map(item => `
-        <div class="cart-item">
-          <div>
-            <strong>${item.name}</strong>
-            <div class="muted">Cantidad: ${item.qty}</div>
-          </div>
-          <button type="button" onclick="removeFromCart(${item.id})">Quitar</button>
-        </div>
-      `).join("");
-      const lines = cart.map(item => `- ${item.name} (x${item.qty})`).join("\n");
-      checkoutLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola KIROSTORE, quiero consultar por:\n" + lines)}`;
-    }
-
-    function renderProducts() {
-      try {
-        const filtered = PRODUCTS.filter(p => {
-          const matchFilter =
-            activeFilter === "todos" ||
-            (activeFilter === "best-picks" && p.best) ||
-            (activeFilter === "destacados" && p.feat) ||
-            p.cat === activeFilter;
-          const haystack = `${p.name} ${p.edition} ${p.cat} ${p.weight || ""} ${p.highlight || ""} ${p.specs}`.toLowerCase();
-          const matchQuery = !query || haystack.includes(query);
-          return matchFilter && matchQuery;
-        });
-
-        grid.innerHTML = filtered.map(p => `
-          <article class="card">
-            <img src="${svgPlaceholder(p.cat)}" alt="${p.name}">
-            ${p.best ? '<span class="badge">BEST PICK</span>' : ""}
-            <strong>${p.name}</strong>
-            <p class="edition">${p.edition}</p>
-            ${p.weight ? `<p class="weight-tag">${p.cat === "mouses" ? "Peso" : "Formato"}: ${p.weight}</p>` : ""}
-            ${p.highlight ? `<p class="highlight">${p.highlight}</p>` : ""}
-            <p class="muted">${p.cat}</p>
-            <p class="specs">${p.specs}</p>
-            <div class="card-actions">
-              <a class="ref-link" href="${p.url}" target="_blank" rel="noopener">Ver ficha oficial</a>
-              <button class="add-btn" type="button" onclick="addToCart(${p.id})">Agregar al carrito</button>
-            </div>
-          </article>
-        `).join("");
-      } catch (err) {
-        grid.innerHTML = `<p class="muted">Error al renderizar: ${err.message}</p>`;
-      }
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderProducts();
-      });
-    });
-
-    document.getElementById("search-input").addEventListener("input", e => {
-      query = e.target.value.trim().toLowerCase();
-      renderProducts();
-    });
-
-    document.getElementById("cart-open").addEventListener("click", () => cartDrawer.classList.add("open"));
-    document.querySelectorAll("[data-cart-close]").forEach(btn => {
-      btn.addEventListener("click", () => cartDrawer.classList.remove("open"));
-    });
-    cartDrawer.addEventListener("click", e => {
-      if (e.target === cartDrawer) cartDrawer.classList.remove("open");
-    });
-
-    window.addToCart = addToCart;
-    window.removeFromCart = removeFromCart;
-
-    renderProducts();
-    renderCart();
-  </script>
-</body>
-</html>
+      { id: 1, name: "MCHOSE Ace 68 Air", edition: "Versión 8K / RT top", cat: "teclados", best: true, feat: true, weight: "~777 g", highlight: "8K polling + Hall Effect ultraligero", specs: "Rapid Trigger · Chasis compacto · Cableado" },
+      { id: 2, name: "AULA Mini 60 HE Max", edition: "Versión HE Max Tri-Modo 8K", cat: "teclados", best: true, feat: false, weight: "60% · 4000 mAh", highlight: "Tri-modo (USB-C / 2.4 GHz / BT) + 8K en 60%", specs: "Hall Effect · Batería 4000 mAh" },
+      { id: 3, name: "Attack Shark R68 HE", edition: "Versión HE 8K Pro", cat: "teclados", best: false, feat: true, weight: "60% (66 teclas)", highlight: "66 teclas compactas con 8K y respuesta Hall Effect", specs: "Más espacio para mouse · Cableado" },
+      { id: 4, name: "Attack Shark R85 HE", edition: "Versión HE 8K Lineal", cat: "teclados", best: false, feat: false, weight: "75% Lineal", highlight: "Layout 75% con fila de funciones + Hall Effect lineal 8K", specs: "Juego competitivo y uso diario" },
+      { id: 5, name: "MADLIONS MAD60 HE", edition: "Versión HE 8K RT / SOCD", cat: "teclados", best: false, feat: true, weight: "60% Compacto", highlight: "Soporte nativo SOCD / Rapid Trigger + 8K", specs: "Formato 60% directo · Cableado" },
+      { id: 6, name: "MCHOSE Ace 68 Air V2", edition: "Versión V2 8K RT", cat: "teclados", best: true, feat: false, weight: "~804 g", highlight: "Evolución V2 con ajuste magnético refinado + 8K", specs: "Hall Effect · Estabilidad de pulsación" },
+      { id: 7, name: "MADLIONS MAD60 HE V2", edition: "Versión V2 HE 8K", cat: "teclados", best: false, feat: false, weight: "60% V2", highlight: "Revisión V2 Hall Effect
