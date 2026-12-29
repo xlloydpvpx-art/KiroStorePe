@@ -5,395 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050506">
-  <title>KIROSTORE | Periféricos Gaming</title>
-  <link rel="icon" href="assets/productos/kirostore-logo.png">
-
-  <style>
-    :root {
-      --bg: #050506;
-      --surface: rgba(255,255,255,.045);
-      --surface-strong: rgba(255,255,255,.09);
-      --drawer-bg: rgba(10,10,12,.96);
-      --txt: #f5f5f7;
-      --muted: rgba(245,245,247,.62);
-      --line: rgba(255,255,255,.16);
-      --line-strong: rgba(255,255,255,.36);
-      --accent: #fff;
-      --ink: #060608;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Inter, "SF Pro Display", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--txt);
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -25%;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(255,255,255,.11), transparent 38%),
-        radial-gradient(circle at 82% 15%, rgba(255,255,255,.07), transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(255,255,255,.09), transparent 45%);
-      animation: ambientDrift 18s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      pointer-events: none;
-    }
-
-    @keyframes ambientDrift {
-      from { transform: translate(-2%,-2%) scale(1); }
-      to { transform: translate(2.5%,2%) scale(1.06); }
-    }
-
-    .mirror-glass {
-      position: relative;
-      overflow: hidden;
-      background: var(--surface);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid var(--line);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.2),
-                  0 14px 36px rgba(0,0,0,.4);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 24px;
-      background: rgba(8,8,10,.82);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.3rem;
-      font-weight: 850;
-      letter-spacing: .2em;
-    }
-
-    .logo img {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-    }
-
-    .logo span {
-      background: white;
-      color: black;
-      padding: 3px 7px;
-      border-radius: 5px;
-      letter-spacing: .1em;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    input, button {
-      background: var(--surface);
-      color: var(--txt);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: .92rem;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    input {
-      min-width: 210px;
-      cursor: text;
-    }
-
-    input::placeholder { color: var(--muted); }
-
-    button:hover {
-      transform: translateY(-1px);
-      border-color: var(--line-strong);
-      background: var(--surface-strong);
-    }
-
-    button.active {
-      background: white;
-      color: black;
-      border-color: white;
-      font-weight: 750;
-    }
-
-    main {
-      max-width: 1260px;
-      margin: auto;
-      padding: 28px 24px;
-    }
-
-    #filters { margin-bottom: 24px; }
-
-    #productos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      min-width: 0;
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      animation: cardEnter .4s ease both;
-      transition: transform .25s ease, border-color .25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--line-strong);
-    }
-
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card img {
-      display: block;
-      width: 100%;
-      height: 210px;
-      padding: 8px;
-      object-fit: contain;
-      border-radius: 11px;
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.1);
-    }
-
-    .badge {
-      align-self: flex-start;
-      padding: 5px 10px;
-      border-radius: 30px;
-      background: white;
-      color: black;
-      font-size: .68rem;
-      font-weight: 850;
-      letter-spacing: .12em;
-    }
-
-    .edition {
-      margin: 0;
-      font-size: .82rem;
-      color: var(--muted);
-    }
-
-    .weight-tag, .highlight, .specs, .muted {
-      margin: 0;
-      font-size: .82rem;
-      line-height: 1.5;
-    }
-
-    .highlight {
-      padding-left: 9px;
-      border-left: 2px solid rgba(255,255,255,.6);
-    }
-
-    .muted { color: var(--muted); }
-    .specs { color: var(--muted); }
-
-    .add-btn {
-      width: 100%;
-      margin-top: auto;
-      background: white;
-      color: black;
-      font-weight: 800;
-    }
-
-    .wa-product {
-      color: white;
-      text-align: center;
-      font-size: .83rem;
-      text-decoration: none;
-      padding: 8px;
-    }
-
-    .custom-banner {
-      margin: 42px 0 12px;
-      padding: 42px 26px;
-      text-align: center;
-      border-radius: 22px;
-    }
-
-    .custom-banner h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.5rem, 4vw, 2.5rem);
-    }
-
-    .custom-banner p {
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .wa-cta, #checkout-whatsapp {
-      display: inline-block;
-      background: white;
-      color: black;
-      padding: 13px 22px;
-      border-radius: 11px;
-      text-decoration: none;
-      font-weight: 800;
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: none;
-      justify-content: flex-end;
-      background: rgba(0,0,0,.7);
-      backdrop-filter: blur(6px);
-    }
-
-    .overlay.open { display: flex; }
-
-    .drawer {
-      width: min(420px, 100%);
-      height: 100%;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      background: var(--drawer-bg);
-      border-left: 1px solid var(--line);
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    #cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cart-item img {
-      width: 62px;
-      height: 62px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: rgba(255,255,255,.05);
-    }
-
-    .cart-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cart-item-info strong { font-size: .82rem; }
-
-    .cart-actions {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .cart-actions button {
-      padding: 6px 9px;
-    }
-
-    #checkout-whatsapp {
-      text-align: center;
-    }
-
-    .cart-toast {
-      color: white;
-      font-size: .85rem;
-      padding: 8px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    footer {
-      max-width: 1260px;
-      margin: 26px auto;
-      padding: 0 24px;
-      color: var(--muted);
-      font-size: .86rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    @media(max-width: 600px) {
-      header { padding: 13px 15px; }
-      main { padding: 20px 15px; }
-      .controls { width: 100%; }
-      input { flex: 1; min-width: 0; }
-      #productos-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-      .card { padding: 10px; }
-      .card img { height: 145px; }
-      .card strong { font-size: .88rem; }
-      .card .specs, .card .highlight { font-size: .74rem; }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <meta name="description" content="KIROSTORE: periféricos gaming competitivos. Teclados Hall Effect, mouses y accesorios para gaming.">
+  <title>KIROSTORE | Gaming Peripherals</title>
+  <link rel="icon" href="./assets/productos/kirostore-logo.png">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 
 <body>
   <header>
-    <div class="logo">
-      <img src="assets/productos/kirostore-logo.png" alt="KIROSTORE">
-      <div>KIRO<span>STORE</span></div>
-    </div>
+    <a href="./index.html" class="logo">
+      KIRO<span>STORE</span>
+    </a>
 
     <div class="controls">
-      <input id="search-input" type="search" placeholder="Buscar producto...">
+      <input id="search-input" type="search" placeholder="Buscar productos...">
       <button id="cart-open" type="button">
         Carrito (<span id="cart-count">0</span>)
       </button>
@@ -401,20 +26,37 @@
   </header>
 
   <main>
-    <div class="controls" id="filters">
+    <section class="hero">
+      <p class="hero-tag">KIROSTORE · GAMING PERIPHERALS</p>
+      <h1>PRECISIÓN.<br>VELOCIDAD. CONTROL.</h1>
+      <p>Periféricos competitivos para llevar tu setup al siguiente nivel.</p>
+    </section>
+
+    <nav class="controls filters" id="filters" aria-label="Categorías">
       <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
       <button class="filter-btn" data-filter="teclados" type="button">Teclados</button>
       <button class="filter-btn" data-filter="mouses" type="button">Mouses</button>
       <button class="filter-btn" data-filter="accesorios" type="button">Accesorios</button>
       <button class="filter-btn" data-filter="best-picks" type="button">Best Picks</button>
       <button class="filter-btn" data-filter="destacados" type="button">Destacados</button>
-    </div>
+    </nav>
 
-    <div id="productos-grid"></div>
+    <section>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATÁLOGO KIROSTORE</p>
+          <h2>Productos destacados</h2>
+        </div>
+        <span class="catalog-label">COMPETITIVE GEAR</span>
+      </div>
+
+      <div id="productos-grid"></div>
+    </section>
 
     <section class="custom-banner mirror-glass">
-      <h2>¿Buscas otro periférico?</h2>
-      <p>Consulta disponibilidad y productos adicionales directamente con KIROSTORE.</p>
+      <p class="eyebrow">¿BUSCAS ALGO MÁS?</p>
+      <h2>Tu próximo periférico está aquí.</h2>
+      <p>Si no encuentras el producto que buscas, consulta su disponibilidad por WhatsApp.</p>
       <a class="wa-cta"
          href="https://wa.me/51923950097?text=Hola%20KIROSTORE%2C%20quiero%20consultar%20por%20un%20producto."
          target="_blank" rel="noopener">
@@ -426,24 +68,27 @@
   <div id="cart-drawer" class="overlay" aria-hidden="true">
     <aside class="drawer">
       <div class="drawer-head">
-        <strong>Tu pedido</strong>
-        <button data-cart-close type="button">Cerrar</button>
+        <div>
+          <p class="eyebrow">KIROSTORE</p>
+          <strong>Tu pedido</strong>
+        </div>
+        <button data-cart-close type="button">Cerrar ✕</button>
       </div>
 
-      <div id="cart-items"></div>
-      <div id="cart-message" aria-live="polite"></div>
+      <div id="cart-items" class="cart-items"></div>
 
       <a id="checkout-whatsapp" href="#" target="_blank" rel="noopener">
-        Checkout por WhatsApp
+        Finalizar pedido por WhatsApp
       </a>
     </aside>
   </div>
 
   <footer>
-    <span>KIROSTORE · ROAD TO GOD</span>
-    <span>WhatsApp: +51 923 950 097</span>
+    <span>KIROSTORE © 2026</span>
+    <span>Gaming peripherals · Perú</span>
+    <a href="https://wa.me/51923950097" target="_blank" rel="noopener">WhatsApp</a>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="./css/app.js" defer></script>
 </body>
 </html>
